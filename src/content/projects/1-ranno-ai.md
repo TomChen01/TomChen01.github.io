@@ -20,9 +20,9 @@ The current pilot supports English and Chinese, conversational revisions, and a 
 
 <figure>
   <a href="/projects/1-ranno-ai/home.png" aria-label="View the Ranno home screen at full size">
-    <img src="/projects/1-ranno-ai/home.png" alt="Ranno home screen with the starting-point search and run preferences beside a map of San Francisco." width="1320" height="960" loading="lazy" />
+    <img src="/projects/1-ranno-ai/home.png" alt="The Ranno running agent with a waterfront loop request in the prompt box beside the San Francisco map." width="1320" height="960" loading="lazy" />
   </a>
-  <figcaption>The Ranno home screen lets runners choose a starting point, distance, and route preferences. Map data © OpenStreetMap contributors.</figcaption>
+  <figcaption>A runner asks for a 30-minute waterfront loop from the Ferry Building in the conversational planner. Map data © OpenStreetMap contributors.</figcaption>
 </figure>
 
 ## An agent grounded in local tools
