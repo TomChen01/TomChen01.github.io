@@ -19,10 +19,10 @@ publishDate: 2025-10-15
 The current pilot supports English and Chinese, conversational revisions, and a guided planner that works without an API key. Both interfaces use the same local routing engine.
 
 <figure>
-  <a href="/projects/1-ranno-ai/demo.png" aria-label="View the Ferry Building route screenshot at full size">
-    <img src="/projects/1-ranno-ai/demo.png" alt="Ranno displays a 5.00 km loop from the Ferry Building with water and restroom stops marked along the route." width="1320" height="960" loading="lazy" />
+  <a href="/projects/1-ranno-ai/home.png" aria-label="View the Ranno home screen at full size">
+    <img src="/projects/1-ranno-ai/home.png" alt="Ranno home screen with the starting-point search and run preferences beside a map of San Francisco." width="1320" height="960" loading="lazy" />
   </a>
-  <figcaption>A 5.00 km loop from San Francisco’s Ferry Building, planned with the guided form. Map data © OpenStreetMap contributors.</figcaption>
+  <figcaption>The Ranno home screen lets runners choose a starting point, distance, and route preferences. Map data © OpenStreetMap contributors.</figcaption>
 </figure>
 
 ## An agent grounded in local tools
