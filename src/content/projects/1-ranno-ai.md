@@ -1,33 +1,51 @@
 ---
-title: "Ranno.ai: Safe Route Agent"
-description: "Built an on-device AI agent with Chrome Prompt API and Gemini Nano to parse natural-language requests into structured intents, then combined Google Maps with San Francisco crime and municipal amenity data to generate personalized, safety-aware routes."
-tags: ["Gemini Nano", "Chrome Prompt API", "Google Maps API", "TypeScript"]
-date: "Oct 2025"
-repoUrl: "https://github.com/TomChen01/ranno.ai"
+title: "Ranno: Conversational Running Route Planner"
+description: "Built a San Francisco running planner that combines a tool-using AI agent with a shared local routing engine, verifies route constraints, explains measured trade-offs, and supports GPX export and foreground route following."
+tags: ["AI Agents", "Graph Routing", "OpenStreetMap", "JavaScript"]
+date: "Oct 2025 – Nov 2026"
 publishDate: 2025-10-15
 ---
 
 <figure>
   <a href="/projects/1-ranno-ai/architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open architecture diagram at full size">
-    <img src="/projects/1-ranno-ai/architecture.png" alt="Route generation, followed by route risk analysis and nearby amenities." width="1752" height="897" loading="eager" decoding="async" />
+    <img src="/projects/1-ranno-ai/architecture.png" alt="Conversational and guided planning share a local route engine for constraint checks, preference ranking, measured explanations, and route following." width="1752" height="897" loading="eager" decoding="async" />
   </a>
-  <figcaption>Route generation, followed by route risk analysis and nearby amenities. <a href="/projects/1-ranno-ai/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
+  <figcaption>Conversational and guided planning share a local route engine for constraint checks, preference ranking, measured explanations, and route following. <a href="/projects/1-ranno-ai/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>
 
+## From a request to a runnable route
+“Give me a 30-minute loop, avoid stairs, and include some waterfront if there is time” combines a time budget, a route shape, a hard restriction, and an optional preference. Ranno turns these requirements into a measured route on a local snapshot of San Francisco’s pedestrian network.
 
-## The problem
-Route planning needs more than a destination when a user also cares about nearby amenities and the surrounding environment. Ranno.ai connects natural-language requests to a structured route-planning workflow.
+The current pilot supports English and Chinese, conversational revisions, and a guided planner that works without an API key. Both interfaces use the same local routing engine.
 
-## My contribution
-I implemented on-device natural-language understanding with the Chrome Prompt API and Gemini Nano, translating user requests into structured intents. I also worked on the route-planning and interaction system with React and TypeScript, combining Google Maps with San Francisco crime-event and municipal-amenity data.
+<figure>
+  <a href="/projects/1-ranno-ai/demo.png" aria-label="View the Ferry Building route screenshot at full size">
+    <img src="/projects/1-ranno-ai/demo.png" alt="Ranno displays a 5.00 km loop from the Ferry Building with water and restroom stops marked along the route." width="1320" height="960" loading="lazy" />
+  </a>
+  <figcaption>A 5.00 km loop from San Francisco’s Ferry Building, planned with the guided form. Map data © OpenStreetMap contributors.</figcaption>
+</figure>
 
-## Key design
-The structured intent acts as the handoff between language understanding and route planning. This separates interpreting a request from querying map and contextual data, so the route workflow can use explicit inputs rather than free-form model output.
+## An agent grounded in local tools
+The conversational planner supports OpenAI, DeepSeek, and OpenRouter. It can search the local place index, inspect measurements from the previous route, or trial a candidate route before returning a structured request. Each turn allows up to four tool steps; a straightforward request can go directly to final planning.
 
-## Implemented route flow
-The inspected implementation resolves an origin, constructs loop waypoints, optionally inserts nearby water or restroom stops, and requests a route from Google Directions. It then computes a crime-data-based risk summary and identifies amenities near the returned path for presentation.
+The model interprets the request, while the local router checks the final plan. Tool observations return compact measurements rather than route geometry or device coordinates. The guided form provides the same planning controls without a model call.
 
-In this implementation, the risk summary is computed after route generation. It should not be described as a demonstrated crime-aware path optimizer.
+## Route search, constraints, and trade-offs
+The engine searches pedestrian edges for loops, out-and-backs, and point-to-point routes. It checks endpoints, distance limits, mapped stairs, repeated edges, and requested shoreline coverage before ranking candidates. Time budgets become distance limits using the supplied pace, or an explicitly stated default pace.
 
-## Outcome and scope
-The project connects request interpretation, contextual data, and route presentation in an interactive application. “Safety-aware” describes the use of contextual information; it is not a validated guarantee that a suggested route is safer.
+Ordinary distance targets use a tolerance of the smaller of 5% and 1 km; explicit upper limits use unrounded distance. Shoreline preferences distinguish optional waterfront, mostly coastal routes, and routes whose every edge qualifies as coastal. If requirements conflict, the planner can present up to three verified alternatives and show which requirements would change. The runner must accept an alternative before it replaces the route.
+
+Among eligible candidates, ranking considers route shape and retracing, nearby drinking water and restrooms, and requested terrain, paving, or signal preferences. Municipal lamp records and historical robbery and assault reports also contribute contextual evidence during routing. Unlike the archived demo, these factors are not limited to a summary computed after a Google Directions request.
+
+## Explain the route and take it outside
+The results view connects the map to measured distance, estimated moving time, shoreline coverage, repeated distance, facility offsets, and terrain estimates. It also identifies a longest steady stretch using mapped grade and interruption criteria, with unknown coverage handled explicitly.
+
+Runners can save places, reopen their last route, export or share a GPX track, and use foreground location tracking. Following keeps the planned track fixed; low-accuracy and off-route fixes do not advance progress, and ambiguous rejoining points require a leg selection.
+
+## Engineering focus
+The implementation separates language interpretation, structured requests, graph search, and route presentation. Browser-side final planning and server-side agent trials reuse the same planner and alternatives logic, so the agent’s tools are grounded in the route engine used by the interface.
+
+The original October 2025 prototype used Chrome Prompt API, Gemini Nano, and Google Maps. It is retained in the repository’s legacy directory; the current pilot uses the local pedestrian graph and provider-backed agent described here.
+
+## Pilot scope
+The project uses bundled map and contextual-data snapshots. Facility access, live closures, actual lighting, and individual safety are not verified. Historical incident proximity and mapped lamp coverage are contextual signals, not a prediction of a runner’s risk. Terrain-derived grades and pace-based durations remain estimates.

@@ -27,7 +27,7 @@ const projects = (await getCollection('projects')).filter((project) => project.d
 						<h2 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600">{project.data.title}</h2>
 						<time datetime={project.data.publishDate.toISOString()} class="text-sm text-gray-400 font-mono whitespace-nowrap">{project.data.date}</time>
 					</div>
-					<span class="inline-flex shrink-0 items-center text-sm font-medium text-blue-600">View project →</span>
+					<span aria-hidden="true" class="inline-flex shrink-0 items-center text-sm font-medium text-blue-600">→</span>
 				</a>
 			))}
 		</div>
