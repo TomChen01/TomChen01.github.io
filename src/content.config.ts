@@ -35,4 +35,9 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { projects, notes };
+const blog = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
+  schema: z.object({ title: z.string(), date: z.coerce.date() }),
+});
+
+export const collections = { projects, notes, blog };

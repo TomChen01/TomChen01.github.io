@@ -15,7 +15,8 @@ export const GET: APIRoute = async () => {
     { path: '/', lastmod: '2026-09-12' },
     { path: '/about/', lastmod: '2026-09-12' },
     { path: '/projects/' },
-    { path: '/blog/', lastmod: '2026-11-27' },
+    { path: '/blog/' },
+    ...(await getCollection('blog')).map(post => ({ path: `/blog/${post.id}/` })),
     ...projects.map((project) => ({ path: `/projects/${project.id}/` })),
     { path: '/notes/', lastmod: notesLastmod },
     ...notes.map((note) => ({

@@ -1,5 +1,7 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
 <BaseLayout
@@ -12,9 +14,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <div class="max-w-3xl mx-auto space-y-8">
     <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">Blog</h1>
-    <div class="border-t border-gray-200 pt-8 space-y-2">
+    {posts.length ? <ul class="divide-y divide-gray-200">{posts.map(post => (
+      <li class="py-4"><a class="font-semibold hover:underline" href={`/blog/${post.id}/`}>{post.data.title}</a>
+        <time class="block text-sm text-gray-600">{post.data.date.toISOString().slice(0, 10)}</time></li>
+    ))}</ul> : <div class="border-t border-gray-200 pt-8 space-y-2">
       <p class="text-lg font-medium text-gray-900">No posts yet.</p>
       <p class="text-base leading-relaxed text-gray-600">A space for ideas, things I’m learning, and occasional reflections. More to come.</p>
-    </div>
+    </div>}
   </div>
 </BaseLayout>
