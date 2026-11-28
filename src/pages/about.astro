@@ -1,70 +1,61 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const skills = [
+const experience = [
   {
-    category: "Programming & Web",
-    items: ["Python", "R", "SQL", "Java", "C", "JavaScript", "HTML/CSS", "LaTeX", "Git"]
+    "category": "Research",
+    "items": [
+      {
+        "role": "CardioFormer",
+        "organization": "w/ Prof. Joshua Zhou",
+        "date": "Apr 2026 – Present",
+        "description": "Adapting pretrained EHR models via <strong>SFT and RLHF</strong> for clinical field imputation and temporal troponin trend prediction."
+      },
+      {
+        "role": "SkinGPT-X",
+        "organization": "w/ Prof. Joshua Zhou · (Under review at Nature Communications)",
+        "date": "Dec 2025 – Apr 2026",
+        "description": "Designed and implemented <strong>self-evolving memory</strong> and failure-mode evaluation workflows for medical LLM agents."
+      },
+      {
+        "role": "Polysemanticity in LLM Editing",
+        "organization": "w/ Prof. Anant Sahai",
+        "date": "Nov – Dec 2025",
+        "description": "Investigated collateral damage caused by neuron- and layer-level editing in polysemantic language models."
+      }
+    ]
   },
   {
-    category: "Machine Learning & Data",
-    items: ["PyTorch", "Scikit-learn", "Transformers", "Pandas", "NumPy", "Tableau"]
+    "category": "Internships",
+    "items": [
+      {
+        "role": "Cardinal Operations",
+        "organization": "MLE Intern, Shanghai",
+        "date": "Jul 2026 – Present",
+        "description": "Building airline demand forecasting pipelines and exploring automated adaptation of time-series foundation models."
+      },
+      {
+        "role": "China Merchants Bank",
+        "organization": "FinTech Intern, Xiamen",
+        "date": "Jul – Aug 2025",
+        "description": "Developed interpretable BERT-based fraud risk classifiers with token-level attribution analysis."
+      },
+      {
+        "role": "DigitSuper Technology",
+        "organization": "Data Analysis Intern, Shenzhen",
+        "date": "Apr – Jun 2025",
+        "description": "Analyzed ad-bidding dynamics and designed controlled experiments to improve bidding efficiency."
+      }
+    ]
   }
 ];
 
-const experience = [
-  {
-    category: "Research",
-    items: [
-      {
-        role: "CardioFormer: Clinical Imputation and Troponin Trends",
-        organization: "Undergraduate Researcher (Advisor: Prof. Joshua Zhou)",
-        date: "Apr 2026 – Present",
-        description: "Adapting pretrained EHR models for categorical clinical-field imputation and time-bucketed troponin direction prediction. Development experiments are complete; evaluation review is ongoing and the independent test set remains held out."
-      },
-      {
-        role: "SkinGPT-X: Medical Large Language Model",
-        organization: "Undergraduate Researcher (Advisor: Prof. Joshua Zhou)",
-        date: "Dec 2025 – Apr 2026",
-        description: "Built the medical-model evaluation framework, analyzed failure modes in complex and low-confidence cases, and contributed to the design and implementation of self-evolving memory."
-      },
-      {
-        role: "Impact of Polysemanticity on Large Language Model Editing",
-        organization: "Undergraduate Researcher (Advisor: Prof. Anant Sahai)",
-        date: "Nov 2025 – Dec 2025",
-        description: "Studied collateral damage from neuron-level and layer-level editing in polysemantic LLMs."
-      }
-    ]
-  },
-  {
-    category: "Internships",
-    items: [
-      {
-        role: "MLE Intern",
-        organization: "Cardinal Operations, Shanghai, China",
-        date: "Jul 2026 – Present",
-        description: "Developing airline booking-volume and cancellation-rate forecasts with LightGBM, including point and quantile predictions. Built workflows for preprocessing, parallel training, and flight-level forecast allocation, and explored automated adaptation of time-series foundation models."
-      },
-      {
-        role: "FinTech Intern",
-        organization: "China Merchants Bank, Xiamen",
-        date: "Jul 2025 – Aug 2025",
-        description: "Built a BERT-based fraud risk classifier with a <strong>12% relative accuracy gain</strong> over XGBoost and used token-level SHAP for model analysis."
-      },
-      {
-        role: "Data Analysis Intern",
-        organization: "DigitSuper Technology",
-        date: "Apr 2025 – Jun 2025",
-        description: "Improved bid win rate by <strong>20%</strong> and ROAS by <strong>10%</strong> through advertising-data analysis and A/B tests."
-      }
-    ]
-  }
-];
 ---
 
 <BaseLayout
   title="About Hongyi Chen (Tom) | Research & Experience"
   description="Hongyi Chen (陈洪熠) studies Data Science at CUHK-Shenzhen. His interests include post-training, agentic AI, and sequential decision-making."
+  metaDescription="About Hongyi (Tom) Chen — background, research in medical foundation models, agentic AI, and ML systems, and CV."
   pageType="profile"
   modifiedTime={new Date('2026-11-28')}
   breadcrumbs={[
@@ -89,10 +80,13 @@ const experience = [
           About Hongyi (Tom) Chen
         </h1>
         <p class="text-lg text-gray-600 leading-relaxed">
-          I am Hongyi Chen (<span lang="zh-Hans">陈洪熠</span>), a Data Science undergraduate at <strong>CUHK-Shenzhen</strong>. I completed a visiting program in Computer Science at <strong>UC Berkeley</strong> in Fall 2025.
+          I’m Hongyi Chen (<span lang="zh-Hans">陈洪熠</span>), a Data Science undergraduate at <strong>CUHK-Shenzhen</strong>, and I spent Fall 2025 visiting <strong>UC Berkeley</strong> for Computer Science.
         </p>
         <p class="text-lg text-gray-600 leading-relaxed">
-          I’m interested in <strong>post-training</strong>, <strong>agentic AI</strong>, and <strong>sequential decision-making</strong>. In SkinGPT-X, I studied cases where a model favored a common diagnosis and helped design a memory module that lets it revisit an initial hypothesis. I’d like to study how training feedback helps agents recognize when a plan is failing and decide what to try next.
+          My past work spans medical foundation models and agents, model editing, and time-series forecasting systems. More broadly, I’m interested in <strong>post-training</strong>, <strong>agentic AI</strong>, and <strong>sequential decision-making</strong>—especially how models learn from interaction and feedback. Lately, I’ve been thinking a lot about how feedback during training shapes an agent’s ability to adapt when a plan goes off track.
+        </p>
+        <p class="text-lg text-gray-600 leading-relaxed">
+          I treat this site as an open notebook for <a class="text-blue-700 hover:underline" href="/notes/">course notes</a>, <a class="text-blue-700 hover:underline" href="/projects/">projects</a>, and occasional <a class="text-blue-700 hover:underline" href="/blog/">writing</a>.
         </p>
       </div>
       
@@ -114,7 +108,7 @@ const experience = [
     <!-- CV Download -->
     <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4 bg-gray-100 rounded-lg border border-gray-200 overflow-hidden">
       <p class="text-gray-600 flex-grow">
-        Internship resumes updated Nov 2026
+        CV updated Nov 2026 — For full details, metrics, and technical stack:
       </p>
       <div class="flex flex-wrap gap-2">
         <a href="/Hongyi_Chen_CV.pdf" class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-900 text-sm font-medium rounded-md hover:bg-gray-50 transition-colors shadow-sm">
@@ -129,7 +123,7 @@ const experience = [
     </div>
 
     <!-- Education -->
-    <section>
+    <section id="education">
       <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
         <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
         Education
@@ -140,20 +134,16 @@ const experience = [
           <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-gray-900"></div>
           <h3 class="text-lg font-semibold text-gray-900">The Chinese University of Hong Kong, Shenzhen</h3>
           <p class="text-gray-600">B.S. in Data Science and Big Data Technology</p>
-          <p class="text-sm text-gray-500 mt-1">Sep 2023 – Present</p>
+          <p class="text-sm text-gray-500 mt-1">2023 – 2027, expected</p>
         </div>
         <div class="relative pl-8">
           <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gray-200 border-2 border-gray-300"></div>
           <h3 class="text-lg font-semibold text-gray-900">University of California, Berkeley</h3>
-          <p class="text-gray-600">Visiting Student, Computer Science</p>
-          <p class="text-sm text-gray-500 mt-1">Aug 2025 – Dec 2025</p>
+          <p class="text-gray-600">Visiting Student in Computer Science</p>
+          <p class="text-sm text-gray-500 mt-1">Fall 2025</p>
         </div>
       </div>
     </section>
-
-    <p class="text-base text-gray-600 leading-relaxed">
-      I share <a href="/notes/" class="text-blue-700 hover:underline underline-offset-4">course notes in AI, machine learning, optimization, and stochastic processes</a> from both universities.
-    </p>
 
     <!-- Experience -->
     <section>
@@ -178,75 +168,6 @@ const experience = [
                   </p>
                   <p class="text-gray-600 text-sm leading-relaxed" set:html={item.description}></p>
                 </div>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        <!-- Projects Link -->
-        <div>
-           <h3 class="text-lg font-bold text-gray-900 mb-4 uppercase tracking-wider text-sm border-b pb-2">Selected Projects</h3>
-           <p class="text-gray-600 mb-4">Browse the public project collection.</p>
-           <a href="/projects" class="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition-colors">
-             View All Projects 
-             <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-           </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Leadership & Extracurricular -->
-    <section>
-      <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-        Leadership & Extracurricular
-      </h2>
-      <div class="space-y-6">
-        <div>
-          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-1">
-            <h3 class="font-bold text-gray-900 text-lg">Project Lead, Zhixing Social Practice Program</h3>
-            <span class="text-sm text-gray-500 whitespace-nowrap">Jun 2024 – Oct 2024</span>
-          </div>
-          <p class="text-gray-600 text-sm leading-relaxed">
-            Led survey data processing and feature engineering with Python and Pandas, applied K-Means clustering to identify four core user profiles, and delivered findings adopted by CUHK-Shenzhen for student engagement planning.
-          </p>
-        </div>
-        <div>
-          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-1">
-            <h3 class="font-bold text-gray-900 text-lg">Co-Lead, Rural Revitalization Program</h3>
-            <span class="text-sm text-gray-500 whitespace-nowrap">Aug 2024</span>
-          </div>
-          <p class="text-gray-600 text-sm leading-relaxed">
-            Led stakeholder interviews and primary data collection, structured qualitative findings through thematic analysis, and co-authored a report adopted by the local government and featured by local media.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Languages -->
-    <section>
-      <h2 class="text-2xl font-bold text-gray-900 mb-6">Languages</h2>
-      <div class="flex flex-wrap gap-2">
-        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium border border-gray-200">Mandarin (Native)</span>
-        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium border border-gray-200">English (TOEFL 109)</span>
-      </div>
-    </section>
-
-    <!-- Tech Stack -->
-    <section>
-      <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-        Technical Skills
-      </h2>
-      <div class="space-y-6">
-        {skills.map((group) => (
-          <div>
-            <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">{group.category}</h3>
-            <div class="flex flex-wrap gap-2">
-              {group.items.map((skill) => (
-                <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium border border-gray-200">
-                  {skill}
-                </span>
               ))}
             </div>
           </div>

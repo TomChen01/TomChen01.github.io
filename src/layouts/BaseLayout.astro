@@ -5,6 +5,7 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  metaDescription?: string;
   image?: string;
   pageType?: 'profile' | 'collection' | 'article' | 'webpage';
   noindex?: boolean;
@@ -196,7 +197,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
     <meta name="google-site-verification" content="ccYNUI-sljnTWZFekqqHm9KhFPlyqYsmMNRwgrmVCHA" />
-    <meta name="description" content={description} />
+    <meta name="description" content={Astro.props.metaDescription ?? description} />
     <meta name="author" content={identityName} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
     <link rel="canonical" href={pageUrl} />

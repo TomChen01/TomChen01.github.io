@@ -20,32 +20,54 @@ const isCurrent = (href: string) => currentPath === href || currentPath === `${h
     </a>
   </div>
   
-  <div class="hidden md:flex gap-8 text-[22px] font-medium text-gray-300">
-    {links.map(link => (
-      <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined} class="inline-flex min-h-11 items-center hover:text-white transition-colors">
-        {link.text}
-      </a>
-    ))}
-  </div>
-
-  <details class="mobile-menu md:hidden relative">
-    <summary class="-mr-2 inline-flex min-h-11 min-w-11 items-center justify-center text-gray-300 hover:text-white cursor-pointer list-none rounded-md" aria-label="Open navigation menu">
-      <svg class="menu-open w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-      <svg class="menu-close w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-    </summary>
-    <div class="absolute right-0 top-12 w-52 overflow-hidden rounded-xl border border-gray-700 bg-[#1a1a1a] p-2 shadow-xl">
+  <site-menu class="relative">
+    <button type="button" aria-label="Navigation menu" aria-controls="site-links" aria-expanded="false"
+      class="toggle -mr-2 min-h-11 min-w-11 items-center justify-center text-gray-300 hover:text-white">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+    <ul id="site-links" class="flex gap-2 text-sm font-medium text-gray-300 md:gap-8 md:text-[22px]">
       {links.map(link => (
-        <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined} class="block rounded-lg px-4 py-3 text-base text-gray-200 hover:bg-gray-800 hover:text-white">
-          {link.text}
-        </a>
+        <li><a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}
+          class="inline-flex min-h-11 items-center hover:text-white transition-colors">{link.text}</a></li>
       ))}
-    </div>
-  </details>
+    </ul>
+  </site-menu>
 </nav>
 
 <style>
-  summary::-webkit-details-marker { display: none; }
-  .menu-close { display: none; }
-  details[open] .menu-open { display: none; }
-  details[open] .menu-close { display: block; }
+  .toggle { display: none; }
+  @media (width < 48rem) {
+    site-menu:defined .toggle { display: inline-flex; }
+    site-menu:defined .toggle[aria-expanded="false"] + ul { display: none; }
+    site-menu:defined ul {
+      position: absolute; top: 100%; right: 0; width: 13rem;
+      flex-direction: column; gap: 0; padding: .5rem;
+      background: #1a1a1a; border: 1px solid #374151; border-radius: .75rem;
+    }
+    site-menu:defined a { display: flex; padding-inline: .75rem; }
+  }
 </style>
+
+<script>
+  class SiteMenu extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button')!;
+      const close = () => button.setAttribute('aria-expanded', 'false');
+      button.addEventListener('click', () => {
+        button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+      });
+      this.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+          close();
+          button.focus();
+        }
+      });
+      this.addEventListener('focusout', event => {
+        if (!this.contains(event.relatedTarget as Node | null)) close();
+      });
+    }
+  }
+  customElements.define('site-menu', SiteMenu);
+</script>
