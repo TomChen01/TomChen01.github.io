@@ -9,7 +9,7 @@ publishDate: 2025-12-10
 
 <figure>
   <a href="/projects/2-model-editing/architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open architecture diagram at full size">
-    <img src="/projects/2-model-editing/architecture.png" alt="Conceptual experimental design comparing neuron-level and layer-level editing. This illustration is not a reconstruction of the original code." width="1752" height="897" loading="eager" decoding="async" />
+    <img src="/projects/2-model-editing/architecture.png" sizes="(min-width: 1080px) 1008px, 95vw" srcset="/optimized/projects-2-model-editing-architecture-480.webp 480w, /optimized/projects-2-model-editing-architecture-768.webp 768w, /optimized/projects-2-model-editing-architecture-1024.webp 1024w, /optimized/projects-2-model-editing-architecture-1752.webp 1752w" alt="Conceptual experimental design comparing neuron-level and layer-level editing. This illustration is not a reconstruction of the original code." width="1752" height="897" loading="eager" decoding="async" />
   </a>
   <figcaption>Conceptual experimental design comparing neuron-level and layer-level editing. This illustration is not a reconstruction of the original code. <a href="/projects/2-model-editing/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>

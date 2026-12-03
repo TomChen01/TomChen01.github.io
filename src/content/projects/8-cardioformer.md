@@ -8,7 +8,7 @@ publishDate: 2026-04-01
 
 <figure>
   <a href="/projects/8-cardioformer/architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open architecture diagram at full size">
-    <img src="/projects/8-cardioformer/architecture.png" alt="Two independent MedBERT adaptations: eight clinical-field reconstruction tasks and five troponin direction outputs." width="1754" height="897" loading="eager" decoding="async" />
+    <img src="/projects/8-cardioformer/architecture.png" sizes="(min-width: 1080px) 1008px, 95vw" srcset="/optimized/projects-8-cardioformer-architecture-480.webp 480w, /optimized/projects-8-cardioformer-architecture-768.webp 768w, /optimized/projects-8-cardioformer-architecture-1024.webp 1024w, /optimized/projects-8-cardioformer-architecture-1754.webp 1754w" alt="Two independent MedBERT adaptations: eight clinical-field reconstruction tasks and five troponin direction outputs." width="1754" height="897" loading="eager" decoding="async" />
   </a>
   <figcaption>Two independent MedBERT adaptations: eight clinical-field reconstruction tasks and five troponin direction outputs. <a href="/projects/8-cardioformer/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>

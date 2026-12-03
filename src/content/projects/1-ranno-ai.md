@@ -8,7 +8,7 @@ publishDate: 2025-10-15
 
 <figure>
   <a href="/projects/1-ranno-ai/architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open architecture diagram at full size">
-    <img src="/projects/1-ranno-ai/architecture.png" alt="Conversational and guided planning share a local route engine for constraint checks, preference ranking, measured explanations, and route following." width="1752" height="897" loading="eager" decoding="async" />
+    <img src="/projects/1-ranno-ai/architecture.png" sizes="(min-width: 1080px) 1008px, 95vw" srcset="/optimized/projects-1-ranno-ai-architecture-480.webp 480w, /optimized/projects-1-ranno-ai-architecture-768.webp 768w, /optimized/projects-1-ranno-ai-architecture-1024.webp 1024w, /optimized/projects-1-ranno-ai-architecture-1752.webp 1752w" alt="Conversational and guided planning share a local route engine for constraint checks, preference ranking, measured explanations, and route following." width="1752" height="897" loading="eager" decoding="async" />
   </a>
   <figcaption>Conversational and guided planning share a local route engine for constraint checks, preference ranking, measured explanations, and route following. <a href="/projects/1-ranno-ai/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>
@@ -20,7 +20,7 @@ The current pilot supports English and Chinese, conversational revisions, and a 
 
 <figure>
   <a href="/projects/1-ranno-ai/home.png" aria-label="View the Ranno home screen at full size">
-    <img src="/projects/1-ranno-ai/home.png" alt="The Ranno running agent with a waterfront loop request in the prompt box beside the San Francisco map." width="1320" height="960" loading="lazy" />
+    <img src="/projects/1-ranno-ai/home.png" sizes="(min-width: 1080px) 1008px, 95vw" srcset="/optimized/projects-1-ranno-ai-home-480.webp 480w, /optimized/projects-1-ranno-ai-home-768.webp 768w, /optimized/projects-1-ranno-ai-home-1024.webp 1024w, /optimized/projects-1-ranno-ai-home-1320.webp 1320w" alt="The Ranno running agent with a waterfront loop request in the prompt box beside the San Francisco map." width="1320" height="960" loading="lazy" />
   </a>
   <figcaption>A runner asks for a 30-minute waterfront loop from the Ferry Building in the conversational planner. Map data © OpenStreetMap contributors.</figcaption>
 </figure>

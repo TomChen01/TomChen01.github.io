@@ -1,6 +1,7 @@
 ---
 import Navigation from '../components/Navigation.astro';
 import '../styles/global.css';
+import '@fontsource-variable/signika';
 
 interface Props {
   title?: string;
@@ -218,18 +219,6 @@ const structuredData = {
     <meta name="twitter:url" content={pageUrl} />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Signika:wght@300..700&display=swap" rel="stylesheet">
-    <style is:global>
-      /* Signika Font */
-      :root {
-        --font-sans: 'Signika', sans-serif;
-      }
-      body {
-        font-family: var(--font-sans);
-      }
-    </style>
   </head>
   <body class="bg-gray-50 text-gray-900 font-sans antialiased min-h-screen flex flex-col">
     <a class="skip-link" href="#main-content">Skip to main content</a>

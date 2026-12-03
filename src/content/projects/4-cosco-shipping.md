@@ -8,7 +8,7 @@ publishDate: 2026-07-01
 
 <figure>
   <a href="/projects/4-cosco-shipping/architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open architecture diagram at full size">
-    <img src="/projects/4-cosco-shipping/architecture.png" alt="Current controlled queries and parallel analysis modules, with the planned SQLBot-based next phase shown separately." width="1774" height="887" loading="eager" decoding="async" />
+    <img src="/projects/4-cosco-shipping/architecture.png" sizes="(min-width: 1080px) 1008px, 95vw" srcset="/optimized/projects-4-cosco-shipping-architecture-480.webp 480w, /optimized/projects-4-cosco-shipping-architecture-768.webp 768w, /optimized/projects-4-cosco-shipping-architecture-1024.webp 1024w, /optimized/projects-4-cosco-shipping-architecture-1774.webp 1774w" alt="Current controlled queries and parallel analysis modules, with the planned SQLBot-based next phase shown separately." width="1774" height="887" loading="eager" decoding="async" />
   </a>
   <figcaption>Current controlled queries and parallel analysis modules, with the planned SQLBot-based next phase shown separately. <a href="/projects/4-cosco-shipping/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>

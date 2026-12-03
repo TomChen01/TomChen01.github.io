@@ -8,7 +8,7 @@ publishDate: 2025-12-01
 
 <figure>
   <a href="/projects/skingpt-x/fig1.png" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 at full size">
-    <img src="/projects/skingpt-x/fig1.png" alt="SkinGPT-X architecture: visual findings, diagnostic hypotheses, medical knowledge and historical cases feed case review; confirmed cases support memory evolution." width="1144" height="1600" loading="eager" decoding="async" />
+    <img src="/projects/skingpt-x/fig1.png" sizes="(min-width: 1080px) 1008px, 95vw" srcset="/optimized/projects-skingpt-x-fig1-480.webp 480w, /optimized/projects-skingpt-x-fig1-768.webp 768w, /optimized/projects-skingpt-x-fig1-1024.webp 1024w, /optimized/projects-skingpt-x-fig1-1144.webp 1144w" alt="SkinGPT-X architecture: visual findings, diagnostic hypotheses, medical knowledge and historical cases feed case review; confirmed cases support memory evolution." width="1144" height="1600" loading="eager" decoding="async" />
   </a>
   <figcaption>System overview and self-evolving diagnostic memory. Source: <a href="https://arxiv.org/html/2603.26122v1" target="_blank" rel="noopener noreferrer">SkinGPT-X, Fig. 1</a> · <a href="/projects/skingpt-x/fig1.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>
@@ -31,7 +31,7 @@ The paper evaluates the memory mechanism through comparisons with a memory-free 
 
 <figure>
   <a href="/projects/skingpt-x/fig5.png" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 5 at full size">
-    <img src="/projects/skingpt-x/fig5.png" alt="Memory ablation on Fitzpatrick-17k and DermNet498, diagnostic-guideline evolution timeline, and physician evaluation." width="1810" height="1708" loading="lazy" decoding="async" />
+    <img src="/projects/skingpt-x/fig5.png" sizes="(min-width: 1080px) 1008px, 95vw" srcset="/optimized/projects-skingpt-x-fig5-480.webp 480w, /optimized/projects-skingpt-x-fig5-768.webp 768w, /optimized/projects-skingpt-x-fig5-1024.webp 1024w, /optimized/projects-skingpt-x-fig5-1810.webp 1810w" alt="Memory ablation on Fitzpatrick-17k and DermNet498, diagnostic-guideline evolution timeline, and physician evaluation." width="1810" height="1708" loading="lazy" decoding="async" />
   </a>
   <figcaption>Memory ablation, guideline evolution, and physician evaluation. Source: <a href="https://arxiv.org/html/2603.26122v1" target="_blank" rel="noopener noreferrer">SkinGPT-X, Fig. 5</a> · <a href="/projects/skingpt-x/fig5.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>

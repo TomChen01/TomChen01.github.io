@@ -9,7 +9,7 @@ publishDate: 2026-06-01
 
 <figure>
   <a href="/projects/5-horizon/architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open architecture diagram at full size">
-    <img src="/projects/5-horizon/architecture.png" alt="News ingestion, deduplication, editorial selection, enrichment, and delivery." width="2172" height="724" loading="eager" decoding="async" />
+    <img src="/projects/5-horizon/architecture.png" sizes="(min-width: 1080px) 1008px, 95vw" srcset="/optimized/projects-5-horizon-architecture-480.webp 480w, /optimized/projects-5-horizon-architecture-768.webp 768w, /optimized/projects-5-horizon-architecture-1024.webp 1024w, /optimized/projects-5-horizon-architecture-2172.webp 2172w" alt="News ingestion, deduplication, editorial selection, enrichment, and delivery." width="2172" height="724" loading="eager" decoding="async" />
   </a>
   <figcaption>News ingestion, deduplication, editorial selection, enrichment, and delivery. <a href="/projects/5-horizon/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>

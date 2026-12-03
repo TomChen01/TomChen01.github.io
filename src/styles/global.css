@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-    --font-sans: "Signika", sans-serif;
+    --font-sans: "Signika Variable", sans-serif;
 }
 
 @layer base {
