@@ -1,15 +1,16 @@
 @import "tailwindcss" source("../");
 
 @theme {
-    --font-sans: "Helvetica Neue", Arial, system-ui, sans-serif;
-    --color-gray-100: #f5f5f7;
-    --color-gray-200: #e8e8ed;
-    --color-gray-500: #68686d;
-    --color-gray-600: #515154;
-    --color-gray-700: #424245;
-    --color-gray-900: #1d1d1f;
-    --color-blue-600: #0066cc;
-    --color-blue-700: #0066cc;
+    --font-sans: "Signika Variable", sans-serif;
+    --color-paper: #fdfcf9;
+    --color-gray-100: #f0f3f6;
+    --color-gray-200: #dde2e7;
+    --color-gray-500: #657083;
+    --color-gray-600: #445267;
+    --color-gray-700: #364357;
+    --color-gray-900: #17253d;
+    --color-blue-600: #245bba;
+    --color-blue-700: #204fa5;
 }
 
 @layer base {
@@ -26,8 +27,8 @@
     }
 
     main > :is(article, div) { width: 100%; }
-    h1, h2, h3, h4 { letter-spacing: -.025em; text-wrap: balance; }
-    strong { color: #1d1d1f; font-weight: 600; }
+    h1, h2, h3, h4 { letter-spacing: -.016em; text-wrap: balance; }
+    strong { color: var(--color-gray-900); font-weight: 620; }
     a { transition: color .18s, background-color .18s; }
 
     img,
@@ -90,12 +91,32 @@
 }
 
 main h1 {
-    color: #1d1d1f;
-    font-size: clamp(34px, 4.4vw, 54px);
-    font-weight: 650;
-    letter-spacing: -.043em;
-    line-height: 1.08;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 670;
+    letter-spacing: -.028em;
+    line-height: 1.14;
 }
+
+.marked { position: relative; isolation: isolate; }
+.marked::after {
+    content: "";
+    position: absolute;
+    inset: auto -3% 9%;
+    height: .21em;
+    background: #ffda76;
+    border-radius: 60% 25% 53% 20%;
+    transform: rotate(-2deg);
+    z-index: -1;
+}
+
+main p a {
+    text-decoration: underline;
+    text-decoration-color: #adc5e7;
+    text-underline-offset: .2em;
+    text-decoration-thickness: 1px;
+}
+main p a:hover { text-decoration-color: currentColor; }
+::selection { background: #ffebad; color: #17253d; }
 
 @media (prefers-reduced-motion: no-preference) {
     @view-transition { navigation: auto; }

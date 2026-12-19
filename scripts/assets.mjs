@@ -50,6 +50,11 @@ for (const width of [144, 288, 432]) {
     .toFile(`public/optimized/portrait-${width}.webp`);
 }
 
+for (const width of [180, 288, 576]) {
+  await sharp('public/me1.jpg').resize(width, width * 5 / 4).avif({ quality: 46, effort: 6 })
+    .toFile(`public/optimized/berkeley-${width}.avif`);
+}
+
 for (const file of readdirSync('public/projects', { recursive: true })) {
   if (!file.endsWith('.avif')) continue;
   const image = sharp('public/projects/' + file);

@@ -32,7 +32,7 @@ const { title, description, date, publishDate, tags, repoUrl } = project.data;
       <h1 class="text-3xl sm:text-4xl font-bold leading-tight text-gray-900">{title}</h1>
       <time datetime={publishDate.toISOString()} class="block text-sm text-gray-500">{date}</time>
       <div class="flex flex-wrap gap-2">
-        {tags.map((tag) => <span class="rounded-full bg-gray-100 px-3 py-1.5 text-xs text-gray-600">#{tag}</span>)}
+        {tags.map((tag) => <span class="rounded-md bg-gray-100 px-2 py-1 text-sm text-gray-600">#{tag}</span>)}
       </div>
       <p class="max-w-3xl text-base sm:text-xl leading-relaxed text-gray-600">{description}</p>
       {repoUrl && (
@@ -48,26 +48,26 @@ const { title, description, date, publishDate, tags, repoUrl } = project.data;
 
 <style>
   .project-content :global(figure) { margin: 0 0 2.5rem; }
-  .project-content :global(figure img) { display: block; width: 100%; height: auto; }
+  .project-content :global(figure img) { display: block; width: 100%; height: auto; border: 1px solid var(--color-gray-200); padding: 1%; background: white; border-radius: 10px; }
   .project-content :global(figcaption) {
     margin-top: 0.75rem;
     font-size: 0.875rem;
     line-height: 1.6;
     color: #6b7280;
   }
-  .project-content :global(figcaption a) { color: #06c; text-decoration: underline; }
+  .project-content :global(figcaption a) { color: var(--color-blue-600); text-decoration: underline; }
   .project-content :global(h2) {
     margin: 2rem 0 0.75rem;
     font-size: 1.4rem;
     font-weight: 600;
-    color: #1d1d1f;
+    color: var(--color-gray-900);
   }
   .project-content :global(h2:first-child) { margin-top: 0; }
   .project-content :global(p), .project-content :global(ol) {
     margin-bottom: 1rem;
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     line-height: 1.7;
-    color: #515154;
+    color: var(--color-gray-700);
   }
   .project-content :global(ol) { padding-left: 1.5rem; list-style: decimal; }
   .project-content :global(li) { margin-bottom: 0.5rem; }
