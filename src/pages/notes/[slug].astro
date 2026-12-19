@@ -58,7 +58,7 @@ const headline = `${note.data.courseCode}: ${note.data.courseName} Notes`;
           {note.data.pdfUrl && (
             <a
               href={note.data.pdfUrl}
-              class="inline-flex min-h-11 items-center rounded-lg bg-gray-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-600 transition-colors"
+              class="inline-flex min-h-11 items-center rounded-full bg-gray-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-600 transition-colors"
             >
               Read {note.data.courseCode} notes (PDF)
             </a>
@@ -67,7 +67,7 @@ const headline = `${note.data.courseCode}: ${note.data.courseName} Notes`;
             <a
               href={note.data.sourceUrl}
               download
-              class="inline-flex min-h-11 items-center rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-800 hover:border-blue-600 hover:text-blue-600 transition-colors"
+              class="inline-flex min-h-11 items-center rounded-full border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-800 hover:border-blue-600 hover:text-blue-600 transition-colors"
             >
               LaTeX source
             </a>

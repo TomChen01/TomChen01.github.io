@@ -13,21 +13,21 @@ const projects = (await getCollection('projects')).filter((project) => project.d
 	pageType="collection"
 >
 	<div class="max-w-4xl mx-auto">
-		<header class="mb-12 text-center md:text-left">
+		<header class="mb-12">
 			<h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">Projects</h1>
 			<p class="text-lg sm:text-xl text-gray-600 max-w-2xl">
 				Selected work in AI, machine learning, data systems, and product engineering.
 			</p>
 		</header>
 
-		<div class="divide-y divide-gray-100 border-y border-gray-100">
+		<div class="divide-y divide-gray-200 border-y border-gray-200">
 			{projects.map((project) => (
-				<a href={`/projects/${project.id}/`} class="group flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
-					<div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-						<h2 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600">{project.data.title}</h2>
-						<time datetime={project.data.publishDate.toISOString()} class="text-sm text-gray-400 font-mono whitespace-nowrap">{project.data.date}</time>
+				<a href={`/projects/${project.id}/`} class="group flex items-center justify-between gap-5 py-7">
+					<div class="space-y-2">
+						<time datetime={project.data.publishDate.toISOString()} class="block text-sm text-gray-500">{project.data.date}</time>
+						<h2 class="text-xl sm:text-2xl font-semibold text-gray-900 group-hover:text-blue-600">{project.data.title}</h2>
 					</div>
-					<span aria-hidden="true" class="inline-flex shrink-0 items-center text-sm font-medium text-blue-600">→</span>
+					<span aria-hidden="true" class="grid place-items-center size-10 rounded-full bg-gray-100 text-xl shrink-0 transition group-hover:bg-blue-600 group-hover:text-white group-hover:translate-x-1">→</span>
 				</a>
 			))}
 		</div>

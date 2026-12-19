@@ -1,7 +1,6 @@
 ---
 import Navigation from '../components/Navigation.astro';
 import '../styles/global.css';
-import '@fontsource-variable/signika';
 
 interface Props {
   title?: string;
@@ -220,22 +219,14 @@ const structuredData = {
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body class="bg-gray-50 text-gray-900 font-sans antialiased min-h-screen flex flex-col">
+  <body class="bg-white text-gray-900 font-sans antialiased min-h-svh flex flex-col">
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <Navigation />
-    <main id="main-content" tabindex="-1" class="relative flex-grow w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <main id="main-content" tabindex="-1" class="flex flex-col flex-grow w-full max-w-[1088px] mx-auto px-6 py-10 sm:py-16">
       <slot />
     </main>
-    <footer class="px-4 py-8 sm:py-12 text-center text-sm text-gray-400 border-t border-gray-100 mt-auto">
+    <footer class="px-4 py-6 text-center text-xs text-gray-500 border-t border-gray-200">
       <p>&copy; {new Date().getFullYear()} Hongyi (Tom) Chen. All rights reserved.</p>
     </footer>
-    <script>
-      const skipLink = document.querySelector<HTMLAnchorElement>('.skip-link');
-      const mainContent = document.querySelector<HTMLElement>('#main-content');
-
-      skipLink?.addEventListener('click', () => {
-        mainContent?.focus();
-      });
-    </script>
   </body>
 </html>

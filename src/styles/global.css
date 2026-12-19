@@ -1,12 +1,21 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 
 @theme {
-    --font-sans: "Signika Variable", sans-serif;
+    --font-sans: "Helvetica Neue", Arial, system-ui, sans-serif;
+    --color-gray-100: #f5f5f7;
+    --color-gray-200: #e8e8ed;
+    --color-gray-500: #68686d;
+    --color-gray-600: #515154;
+    --color-gray-700: #424245;
+    --color-gray-900: #1d1d1f;
+    --color-blue-600: #0066cc;
+    --color-blue-700: #0066cc;
 }
 
 @layer base {
     html {
-        font-size: 18px;
+        font-size: 16px;
+        scroll-padding-top: 105px;
         overflow-x: hidden;
         scroll-behavior: smooth;
     }
@@ -15,6 +24,11 @@
         min-width: 0;
         overflow-x: clip;
     }
+
+    main > :is(article, div) { width: 100%; }
+    h1, h2, h3, h4 { letter-spacing: -.025em; text-wrap: balance; }
+    strong { color: #1d1d1f; font-weight: 600; }
+    a { transition: color .18s, background-color .18s; }
 
     img,
     video,
@@ -65,10 +79,6 @@
     }
 
     @media (max-width: 639px) {
-        html {
-            font-size: 16px;
-        }
-
         h1,
         h2,
         h3,
@@ -77,4 +87,21 @@
             overflow-wrap: anywhere;
         }
     }
+}
+
+main h1 {
+    color: #1d1d1f;
+    font-size: clamp(34px, 4.4vw, 54px);
+    font-weight: 650;
+    letter-spacing: -.043em;
+    line-height: 1.08;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: fade-out 120ms ease-out both; }
+    ::view-transition-new(root) { animation: arrive 220ms ease-out both; }
+    body > nav { view-transition-name: navigation; }
+    @keyframes fade-out { to { opacity: 0; } }
+    @keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
 }
