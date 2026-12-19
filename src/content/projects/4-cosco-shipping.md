@@ -1,7 +1,8 @@
 ---
-title: "Hangmaobao: Shipping Analytics with COSCO SHIPPING Technology"
-shortTitle: "Hangmaobao · COSCO SHIPPING Technology"
-description: "I led development of a shipping analytics platform where analysts can ask questions about vessel movements, port arrivals and freight rates."
+title: "Hangmaobao with COSCO SHIPPING Technology"
+shortTitle: "Hangmaobao"
+image: "/projects/4-cosco-shipping/architecture.png"
+description: "I led a project with COSCO SHIPPING Technology to let analysts ask about freight rates and vessel movements in plain language and verify each source."
 tags: ["FastAPI", "PostgreSQL", "LangGraph", "NL2SQL", "Maritime Data"]
 date: "Jul 2026 – Sep 2026"
 publishDate: 2026-07-01
@@ -14,25 +15,20 @@ publishDate: 2026-07-01
   <figcaption>Current controlled queries and parallel analysis modules, with the planned SQLBot-based next phase shown separately. <a href="/projects/4-cosco-shipping/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>
 
+## Making a shipping query auditable
 
-## The problem
-Commodity and shipping analysis draws on information spread across vessel movements, ports, freight rates, and arrivals. Analysts need a way to connect these sources and ask domain-specific questions without manually assembling every query.
+An analyst comparing freight rates needs to know which time period, source, and metric produced each number. I led development of Hangmaobao with COSCO SHIPPING Technology to bring vessel movements, ports, freight rates, and arrivals into a shared interface.
 
-## My contribution
-I led development of the Hangmaobao commodity-trading intelligence platform, using FastAPI and PostgreSQL to integrate the core data sources. I built LangGraph workflows that connect data-query and analysis tools through function calling, supporting conversational analytics, sentiment analysis, and anomaly alerts.
+## How the trial handles a question
 
-## Current implementation
-The internal trial runs on local business data. It can also connect to PostgreSQL. The interface brings together a dashboard, route-chain views, competitor comparisons, anomaly review, natural-language queries, and news analysis.
+A language model can normalize the wording of a question. A local parser then builds a query plan from a list of permitted operations. The system validates that plan before a shared data provider runs it. Analysts can review the metric definition, time range, and source. The language model supplies neither SQL nor the reported figures.
 
-## Controlled natural-language queries
-In the current query workflow, an optional language model normalizes the user’s wording. A local rule parser then constructs and validates an allowlisted query plan, and a shared data provider executes the query. The model does not generate SQL or metric values in this implementation.
+The internal trial uses local business data and can connect to PostgreSQL. Analysts can move between dashboards, route comparisons, competitor analysis, anomaly review, and news.
 
-This separates language interpretation from controlled data access and makes the metric definition, time range, and source available for review.
+## My engineering work
 
-## Next phase: SQLBot-based analytics
-The planned next phase will build on [DataEase SQLBot](https://github.com/dataease/SQLBot), an open-source LLM- and RAG-based Text-to-SQL system, as the foundation for shipping-domain conversational analytics.
+I used FastAPI and PostgreSQL to integrate the data sources. In earlier prototypes I built LangGraph workflows that called tools for conversational queries, sentiment analysis, and anomaly alerts. The current trial uses the local parser described above.
 
-The current trial still uses the rule parser. Adapting SQLBot to shipping terminology and integrating it with the platform are the next steps.
+## Next phase with SQLBot
 
-## Status and scope
-The current trial uses local data. LangGraph and NL2SQL were part of earlier prototypes. The trial has yet to establish how the platform affects day-to-day business decisions.
+The plan is to adapt [DataEase SQLBot](https://github.com/dataease/SQLBot), an open-source text-to-SQL project, to shipping terminology and integrate it with the platform. The trial has yet to establish the impact on day-to-day business decisions.

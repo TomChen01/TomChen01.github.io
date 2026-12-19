@@ -7,6 +7,8 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     shortTitle: z.string().optional(),
+    category: z.enum(['Research', 'Software & systems']).default('Software & systems'),
+    image: z.string().optional(),
     description: z.string(),
     tags: z.array(z.string()),
     date: z.string(),
@@ -38,7 +40,7 @@ const notes = defineCollection({
 
 const blog = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/blog' }),
-  schema: z.object({ title: z.string(), date: z.coerce.date() }),
+  schema: z.object({ title: z.string(), date: z.coerce.date(), description: z.string().optional() }),
 });
 
 export const collections = { projects, notes, blog };

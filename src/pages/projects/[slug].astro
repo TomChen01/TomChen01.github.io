@@ -20,6 +20,12 @@ const { title, description, date, publishDate, tags, repoUrl } = project.data;
 <BaseLayout
   title={`${title} | Hongyi (Tom) Chen`}
   description={description}
+  pageType="article"
+  articleSection="Projects"
+  headline={title}
+  topics={tags}
+  image={project.data.image}
+  imageAlt={project.data.image ? title : undefined}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Projects', path: '/projects/' },

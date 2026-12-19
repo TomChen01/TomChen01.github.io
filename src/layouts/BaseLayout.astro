@@ -7,8 +7,9 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
-  metaDescription?: string;
   image?: string;
+  imageAlt?: string;
+  articleSection?: 'Course Notes' | 'Projects' | 'Blog';
   pageType?: 'profile' | 'collection' | 'article' | 'webpage';
   noindex?: boolean;
   breadcrumbs?: Array<{ name: string; path: string }>;
@@ -24,7 +25,9 @@ interface Props {
 const {
   title = 'Hongyi (Tom) Chen | Home',
   description = 'Hongyi (Tom) Chen (陈洪熠) is a Data Science undergraduate at CUHK-Shenzhen, former UC Berkeley visiting student, and MLE Intern.',
-  image = '/og.png',
+  image,
+  imageAlt = 'Hongyi Chen at the Berkeley Half Marathon',
+  articleSection,
   pageType = 'webpage',
   noindex = false,
   breadcrumbs = [],
@@ -39,7 +42,7 @@ const {
 
 const siteUrl = Astro.site?.toString() ?? Astro.url.origin;
 const pageUrl = new URL(Astro.url.pathname, siteUrl).toString();
-const imageUrl = new URL(image, siteUrl).toString();
+const imageUrl = new URL(image ?? '/me1.jpg', siteUrl).toString();
 const personImageUrl = new URL('/me1.jpg', siteUrl).toString();
 const identityName = 'Hongyi Chen';
 const identityAlternateNames = [
@@ -72,10 +75,10 @@ const pageStructuredData = {
   ...(keywords.length > 0 ? { keywords } : {}),
   ...(pageType === 'article' ? {
     headline,
-    image: imageUrl,
+    ...(image ? { image: imageUrl } : {}),
     mainEntityOfPage: pageUrl,
     inLanguage: 'en',
-    articleSection: 'Course Notes',
+    articleSection,
     isAccessibleForFree: true,
     ...(topics.length > 0 ? {
       about: topics.map((name) => ({ '@type': 'Thing', name })),
@@ -123,7 +126,7 @@ const personStructuredData = {
   ...(pageType === 'profile' ? {
     givenName: 'Hongyi',
     familyName: 'Chen',
-    description: Astro.props.metaDescription ?? description,
+    description: 'Data Science undergraduate at CUHK-Shenzhen interested in post-training, agentic AI, and sequential decision-making.',
   } : {}),
   url: new URL('/about/', siteUrl).toString(),
   image: personImageUrl,
@@ -147,8 +150,6 @@ const personStructuredData = {
       '香港中文大学（深圳）',
       '香港中文大学深圳',
       '港中深',
-      'GZS',
-      'gzs',
     ],
   },
   alumniOf: {
@@ -168,7 +169,6 @@ const personStructuredData = {
     'Machine Learning',
     'Large Language Models',
     'Model Editing',
-    'Quantitative Finance',
     'Data Science',
     'Data Analysis',
   ],
@@ -203,7 +203,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
     <meta name="google-site-verification" content="ccYNUI-sljnTWZFekqqHm9KhFPlyqYsmMNRwgrmVCHA" />
-    <meta name="description" content={Astro.props.metaDescription ?? description} />
+    <meta name="description" content={description} />
     <meta name="author" content={identityName} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
     <link rel="canonical" href={pageUrl} />
@@ -213,17 +213,17 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:alt" content="Hongyi (Tom) Chen" />
+    <meta property="og:image:alt" content={imageAlt} />
     {pageType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     {pageType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
-    <meta name="twitter:image:alt" content="Hongyi (Tom) Chen" />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="twitter:url" content={pageUrl} />
     <title>{title}</title>
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body class="bg-gray-50 text-gray-900 font-sans antialiased min-h-svh flex flex-col">
     <a class="skip-link" href="#main-content">Skip to main content</a>

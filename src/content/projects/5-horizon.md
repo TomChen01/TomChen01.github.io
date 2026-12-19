@@ -1,7 +1,8 @@
 ---
-title: "Horizon: Personalized AI News Radar"
+title: "Horizon and Balanced Ranking for AI News Digests"
 shortTitle: "Horizon"
-description: "I designed a ranking strategy that uses topic quotas alongside model scores to keep a single subject from dominating a news digest."
+image: "/projects/5-horizon/architecture.png"
+description: "When one story dominates the news, a digest can get repetitive. I designed a ranking method that balances relevance with topic coverage."
 tags: ["Python", "Async Workflows", "LLM", "Webhooks"]
 date: "Jun 2026"
 repoUrl: "https://github.com/Thysrael/Horizon"
@@ -15,17 +16,16 @@ publishDate: 2026-06-01
   <figcaption>News ingestion, deduplication, editorial selection, enrichment, and delivery. <a href="/projects/5-horizon/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>
 
+## When relevance scores favor one story
 
-## The problem
-A personalized news digest needs to balance relevance with coverage. Selecting only the highest-scoring stories can allow one topic to dominate, while processing every candidate adds unnecessary downstream work.
+Several reports on a major event can all score highly, even after duplicate articles are removed. If the digest simply takes the highest scores, a reader may see very little about their other interests.
 
-## My contribution
-I contributed an asynchronous Python workflow connecting multi-source ingestion, deduplication, LLM importance scoring, summarization, and webhook delivery. I also designed the Balanced Digest selection strategy.
+## Selecting stories before enrichment
 
-## Balanced Digest
-The strategy combines model scores with category quotas and a total digest-size limit. Scores guide relevance, while the quotas control the mix of topics so that a single category does not crowd out the rest.
+I contributed an asynchronous Python workflow that gathers articles from multiple sources, removes duplicates, scores their importance with a language model, and delivers summaries by webhook.
 
-Selection happens before content enrichment, limiting the set of articles passed to later processing stages. This makes the processing order part of the design, alongside the ranking policy.
+I designed Balanced Digest to select articles using relevance scores, per-category quotas, and a limit on the total number of stories. Only selected articles move on to enrichment and summarization.
 
-## Outcome and scope
-Two questions remain for evaluation. How much processing does early selection save, and how often do topic quotas displace stories a reader would have preferred?
+## The trade-off
+
+A quota creates space for other subjects, but it can also exclude a highly relevant article. I’d evaluate the policy by comparing topic coverage, the number of articles processed downstream, and the stories readers would have preferred under a score-only ranking.

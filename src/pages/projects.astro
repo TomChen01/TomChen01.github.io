@@ -2,50 +2,45 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
-const projects = (await getCollection('projects')).filter((project) => project.data.published).sort(
-	(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
-);
-const sketches: Record<string, { color: string; path: string }> = {
-	'6-bililater': { color: '#3866d7', path: 'M8 11h27q4 0 4 4v18q0 4-4 4H8q-4 0-4-4V15q0-4 4-4ZM14 4l5 7m9-7-5 7M17 18l11 6-11 6Z' },
-	'4-cosco-shipping': { color: '#2264b0', path: 'M8 30l-4-9 18-5 18 5-4 9M11 19v-8h22v8M17 11V6h10v5M22 16v12M3 34q5 5 10 0 5 5 10 0 5 5 10 0 5 5 8 0' },
-	'5-horizon': { color: '#496991', path: 'M38 16a17 17 0 1 1-10-10M32 20a10 10 0 1 1-8-8M23 21 38 5M25 22a3 3 0 1 1-6 0 3 3 0 1 1 6 0' },
-	'8-cardioformer': { color: '#00857e', path: 'M8 20C1 7 14 2 22 12 30 2 43 7 36 20M10 28l12 11 12-11M3 24h11l4-8 6 14 4-9 3 3h10' },
-	'2-model-editing': { color: '#49566e', path: 'M10 10l9 9m6 0 9-9M10 34l9-9m6 0 9 9M27 22a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M40 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 36a4 4 0 1 1-8 0 4 4 0 1 1 8 0M40 36a4 4 0 1 1-8 0 4 4 0 1 1 8 0' },
-	'7-skingpt-x': { color: '#8053c6', path: 'M4 15V9q0-5 5-5h6m14 0h6q5 0 5 5v6m0 14v6q0 5-5 5h-6m-14 0H9q-5 0-5-5v-6M18 12h8v6h6v8h-6v6h-8v-6h-6v-8h6Z' },
-	'1-ranno-ai': { color: '#dc641d', path: 'M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M13 7h8a6 6 0 0 1 0 12H11a8 8 0 0 0 0 16h12m9 3s-8-8-8-14a8 8 0 0 1 16 0c0 6-8 14-8 14ZM34 24a2 2 0 1 1-4 0 2 2 0 1 1 4 0' }
-};
+const projects = (await getCollection('projects', ({ data }) => data.published))
+	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+const groups = ['Research', 'Software & systems'].map(category => ({
+	category,
+	items: projects.filter(project => project.data.category === category),
+})).filter(group => group.items.length);
 ---
 
 <BaseLayout
-	title="AI & Data Science Projects | Hongyi (Tom) Chen"
-	description="Selected AI, machine learning, data systems, and product engineering projects by Hongyi (Tom) Chen."
+	title="AI Research & Software Projects | Hongyi (Tom) Chen"
+	description="Hongyi Chen’s work on MedBERT, medical AI agents, and language model editing, plus software for route planning, shipping analytics, and news ranking."
 	pageType="collection"
+	breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }]}
+	collectionItems={groups.flatMap(group => group.items.map(({ id, data }) => ({
+		name: data.title,
+		path: `/projects/${id}/`,
+		description: data.description,
+	})))}
 >
 	<div class="max-w-4xl mx-auto">
-		<header class="mb-9">
-			<h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">Projects</h1>
-			<p class="text-lg sm:text-xl text-gray-600 max-w-2xl">
-				Research, open-source contributions, and tools I’ve built for everyday use.
-			</p>
-		</header>
-
-		<div class="divide-y divide-gray-200 border-y border-gray-200">
-			{projects.map((project) => (
-				<a href={`/projects/${project.id}/`} class="group flex items-start gap-4 sm:gap-6 py-6">
-					<svg aria-hidden="true" class="size-8 sm:size-10 shrink-0" style={{ color: sketches[project.id]?.color }} viewBox="0 0 44 44">
-						<circle cx="27" cy="19" r="15" fill="currentColor" opacity=".1" />
-						<path d={sketches[project.id]?.path ?? 'M6 9h12l5 5h15v22H6Z'} stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none" />
-					</svg>
-					<div class="grow">
-						<div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-							<h2 class="text-xl sm:text-[22px] leading-snug font-semibold group-hover:text-blue-600">{project.data.shortTitle ?? project.data.title}</h2>
-							<time datetime={project.data.publishDate.toISOString()} class="text-sm sm:text-base text-gray-500 whitespace-nowrap">{project.data.date}</time>
-						</div>
-						<p class="mt-2 max-w-2xl text-[17px] leading-relaxed text-gray-600">{project.data.description}</p>
-					</div>
-					<span aria-hidden="true" class="text-xl text-gray-500 transition-transform group-hover:translate-x-1">→</span>
-				</a>
-			))}
-		</div>
+		<h1>Projects</h1>
+		{groups.map(({ category, items }) => (
+			<section class="mt-10 sm:mt-12">
+				<h2 class="text-sm font-semibold tracking-widest uppercase text-gray-600 border-b border-gray-300 pb-3">{category}</h2>
+				<ul class="divide-y divide-gray-200">
+					{items.map(({ id, data }) => (
+						<li>
+							<a href={`/projects/${id}/`} class="group grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-2 py-5 md:grid-cols-[14rem_1fr_auto] md:gap-8 md:py-6">
+								<div>
+									<h3 class="text-xl font-semibold leading-tight group-hover:text-blue-700">{data.shortTitle ?? data.title}</h3>
+									<time datetime={data.publishDate.toISOString()} class="block text-sm text-gray-500 mt-1">{data.date}</time>
+								</div>
+								<p class="col-span-2 md:col-span-1 text-[17px] leading-relaxed text-gray-700">{data.description}</p>
+								<span aria-hidden="true" class="col-start-2 row-start-1 md:col-start-3 text-xl text-gray-500 transition-transform group-hover:translate-x-1 group-hover:text-blue-700">→</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		))}
 	</div>
 </BaseLayout>

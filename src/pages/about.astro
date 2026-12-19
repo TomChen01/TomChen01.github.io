@@ -8,18 +8,21 @@ const experience = [
     "items": [
       {
         "role": "CardioFormer",
+        "href": "/projects/8-cardioformer/",
         "organization": "w/ Prof. Joshua Zhou",
         "date": "Apr 2026 – Present",
         "description": "Exploring <strong>SFT and RLHF</strong> for clinical field imputation and troponin trend prediction with MedBERT."
       },
       {
         "role": "SkinGPT-X",
+        "href": "/projects/7-skingpt-x/",
         "organization": "w/ Prof. Joshua Zhou · (Under review at Nature Communications)",
         "date": "Dec 2025 – Apr 2026",
         "description": "Built a framework to compare medical language models and helped implement <strong>self-evolving memory</strong> for diagnostic review."
       },
       {
         "role": "Polysemanticity in LLM Editing",
+        "href": "/projects/2-model-editing/",
         "organization": "w/ Prof. Anant Sahai",
         "date": "Nov – Dec 2025",
         "description": "Compared neuron and layer edits in <strong>Pythia-6.9B</strong> to measure how changing one fact affects unrelated knowledge."
@@ -54,23 +57,12 @@ const experience = [
 ---
 
 <BaseLayout
-  title="About Hongyi Chen (Tom) | Research & Experience"
-  description="Hongyi Chen (陈洪熠) studies Data Science at CUHK-Shenzhen. His interests include post-training, agentic AI, and sequential decision-making."
-  metaDescription="About Hongyi (Tom) Chen — background, research in medical foundation models, agentic AI, and ML systems, and CV."
+  title="About Hongyi (Tom) Chen | Research, Experience & CV"
+  description="About Hongyi (Tom) Chen — background, research in medical foundation models, agentic AI, and ML systems, and CV."
   pageType="profile"
-  modifiedTime={new Date('2026-11-28')}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'About Hongyi Chen', path: '/about/' },
-  ]}
-  keywords={[
-    '陈洪熠 港中深',
-    '陈洪熠 香港中文大学深圳',
-    '陈洪熠 香港中文大学（深圳）',
-    '陈洪熠 CUHKSZ',
-    '陈洪熠 gzs',
-    'Hongyi Chen CUHK-Shenzhen',
-    'Hongyi Chen CUHKSZ',
   ]}
 >
   <article class="max-w-4xl mx-auto space-y-12">
@@ -81,16 +73,13 @@ const experience = [
           About Hongyi (Tom) Chen
         </h1>
         <p class="col-span-2 text-lg sm:text-[19px] text-gray-700 leading-relaxed">
-          I’m Hongyi Chen (<span lang="zh-Hans">陈洪熠</span>), a Data Science undergraduate at <strong>CUHK-Shenzhen</strong>. I also studied Computer Science at <strong>UC Berkeley</strong> as a visiting student in Fall 2025.
+          I’m Hongyi Chen (<span lang="zh-Hans">陈洪熠</span>), a Data Science undergraduate at <strong>CUHK-Shenzhen</strong>, and I spent Fall 2025 visiting <strong>UC Berkeley</strong> for Computer Science.
         </p>
         <p class="col-span-2 text-lg sm:text-[19px] text-gray-700 leading-relaxed">
-          I’m interested in <strong>post-training</strong>, <strong>agentic AI</strong>, and <strong>sequential decision-making</strong>. In <a href="/projects/7-skingpt-x/">SkinGPT-X</a>, I found that models tended to favor common diagnoses in difficult cases and helped build a memory system for reviewing past cases.
+          My past work spans medical foundation models and agents, model editing, and time-series forecasting systems. More broadly, I’m interested in <strong>post-training</strong>, <strong>agentic AI</strong>, and <strong>sequential decision-making</strong>—especially how models learn from interaction and feedback. Lately, I’ve been thinking a lot about how feedback during training shapes an agent’s ability to adapt when a plan goes off track.
         </p>
         <p class="col-span-2 text-lg sm:text-[19px] text-gray-700 leading-relaxed">
-          I also run. In San Francisco, “30 minutes, no stairs, preferably by the water” can be a surprisingly tricky request. I built <a href="/projects/1-ranno-ai/">Ranno</a> to find routes that fit and explain the trade-offs when they don’t.
-        </p>
-        <p class="col-span-2 text-lg sm:text-[19px] text-gray-700 leading-relaxed">
-          This is my open notebook for <a href="/notes/">course notes</a>, <a href="/projects/">projects</a>, and occasional <a href="/blog/">writing</a>. If you’re working on similar questions, <a href="mailto:tomchen0417@gmail.com">I’d love to hear from you</a>.
+          I treat this site as an open notebook for <a class="text-blue-700 hover:underline" href="/notes/">course notes</a>, <a class="text-blue-700 hover:underline" href="/projects/">projects</a>, and occasional <a class="text-blue-700 hover:underline" href="/blog/">writing</a>.
         </p>
       </div>
       <Portrait />
@@ -151,7 +140,11 @@ const experience = [
               {group.items.map((item) => (
                 <div class="group">
                   <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-1">
-                    <h4 class="font-semibold text-gray-900 text-xl">{item.role}</h4>
+                    <h4 class="font-semibold text-gray-900 text-xl">
+                      {'href' in item && item.href
+                        ? <a class="hover:text-blue-700 hover:underline underline-offset-4" href={item.href}>{item.role} <span aria-hidden="true" class="text-sm text-blue-700">↗</span></a>
+                        : item.role}
+                    </h4>
                     <span class="text-sm text-gray-500 whitespace-nowrap">{item.date}</span>
                   </div>
                   <p class="text-gray-500 mb-1 text-base">

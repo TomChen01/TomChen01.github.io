@@ -1,7 +1,9 @@
 ---
 title: "CardioFormer: Clinical Imputation and Troponin Trends"
 shortTitle: "CardioFormer"
-description: "I’m adapting MedBERT to recover eight masked clinical fields and predict the direction of the next troponin reading across five time windows."
+category: "Research"
+image: "/projects/8-cardioformer/architecture.png"
+description: "I adapted MedBERT to reconstruct eight clinical fields. A second model predicts troponin trends across five time windows."
 tags: ["Medical AI", "EHR", "Model Adaptation", "Evaluation"]
 date: "Apr 2026 – Present"
 publishDate: 2026-04-01
@@ -14,31 +16,24 @@ publishDate: 2026-04-01
   <figcaption>Two independent MedBERT adaptations: eight clinical-field reconstruction tasks and five troponin direction outputs. <a href="/projects/8-cardioformer/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>
 
+## Two models from one checkpoint
 
-## Current research questions
-The current work focuses on two tasks: reconstructing masked categorical clinical fields and predicting whether the next measured troponin value will rise or fall, evaluated across five follow-up time buckets.
+How much of a patient’s history can a model recover from the rest of an encounter? How does the time until the next blood test affect a prediction about troponin levels? I built separate models for these questions so that a mistake in field reconstruction cannot feed into the troponin prediction.
 
-## MedBERT adaptation
-The implementation starts from a verified external MedBERT checkpoint. Task-specific linear projections and learned field or position embeddings map the inputs into a 192-dimensional representation. A learned classification token summarizes the encoded sequence for the output layer.
+Both branches start from the same pretrained MedBERT checkpoint. I mapped the inputs to 192 dimensions using linear projections and learned field or position embeddings. A classification token summarizes each sequence. I fine-tuned the last encoder layer and the new input and output modules independently for each branch.
 
-I adapted the two branches independently from the same checkpoint, fine-tuning the last encoder layer and the new input and output modules. The troponin model never sees the imputation predictions.
+## Reconstructing eight clinical fields
 
-## Eight clinical-field tasks
-The reconstruction branch jointly trains a four-class Killip output and seven binary medical-history outputs: hypertension, type 2 diabetes, hyperlipidemia, atrial fibrillation, cancer, cerebrovascular disease, and prior myocardial infarction. These occupy 18 logits in a shared linear output layer, with task-specific slices and cross-entropy losses.
+One task predicts the four possible Killip classes. The other seven predict a history of hypertension, type 2 diabetes, hyperlipidemia, atrial fibrillation, cancer, cerebrovascular disease, or prior myocardial infarction. A shared head produces 18 logits, with a separate cross-entropy loss for each task.
 
-Inputs include available clinical values and availability indicators. For a history reconstruction target, both its value and availability indicator are masked. HbA1c is retained as an input following paired development experiments; history reconstruction is evaluated in a retrospective, post-examination setting.
+I evaluated reconstruction by hiding one known field at a time. For a medical history field, I masked both the value and the indicator that the value was available. Naturally missing fields have no known answer, so they do not count toward accuracy. This is a retrospective task using information available after examination, including HbA1c, which I retained after paired development experiments.
 
-## Five troponin outputs
-The direction branch uses the latest 16 valid observations from the current encounter. Each observation encodes the transformed troponin-to-reference-limit ratio, the preceding time gap, and a valid-position flag.
+## Predicting the next troponin trend
 
-A five-logit output layer supports separate conditional probabilities for the next measurement increasing within the five follow-up intervals: 0-6, 6-12, 12-24, 24-48, and more than 48 hours. Only the actual next-test interval supplies the binary training loss; ties are excluded from the direct direction analysis. Per-bucket calibration uses a separate patient partition.
+The second model uses up to 16 recent observations from the same encounter. Each input records the transformed ratio of troponin to its reference limit, the elapsed time since the previous reading, and whether the position contains a valid observation.
 
-## Evaluation design
-Clinical-field reconstruction is evaluated through artificial single-cell masking. Naturally missing fields are treated separately: their missingness can be described, but their unknown values cannot be counted as ground-truth accuracy.
+The model estimates the probability of an increase for five intervals between tests (0–6, 6–12, 12–24, 24–48, and over 48 hours). For example, a repeat test after nine hours contributes to the loss for the 6–12 hour interval alone. The analysis requires a repeat measurement and excludes ties.
 
-Troponin prediction is conditioned on an available repeat measurement. Patient partitions and task-specific input boundaries are kept consistent to reduce leakage, and the independent test set remains held out.
+## Evaluation status
 
-## My work and current status
-I worked on adapting MedBERT and building the prediction modules. Development experiments are complete. Model selection and evaluation are still under review, with the independent test set held out.
-
-These experiments cover field reconstruction and troponin trends. Sequential examination scoring remains a separate research direction. The models have not been validated for clinical use.
+I calibrated each interval on a separate group of patients. Development experiments are complete, and model selection and evaluation are still under review. The independent test set remains held out. The models have not been validated for clinical use.

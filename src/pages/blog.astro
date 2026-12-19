@@ -6,7 +6,13 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime()
 
 <BaseLayout
   title="Blog | Hongyi (Tom) Chen"
-  description="Writing and reflections by Hongyi (Tom) Chen."
+  description="Hongyi Chen’s personal blog on machine learning and software projects. Browse course notes and project write-ups."
+  pageType="collection"
+  collectionItems={posts.map(({ id, data }) => ({
+    name: data.title,
+    path: `/blog/${id}/`,
+    description: data.description ?? data.title,
+  }))}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Blog', path: '/blog/' },

@@ -1,10 +1,11 @@
 ---
-title: "LLM Polysemanticity Study"
+title: "Polysemanticity in LLM Editing with FiNE and ROME"
 shortTitle: "Polysemanticity in LLM Editing"
-description: "I used causal tracing in Pythia-6.9B to study how editing one fact can change what a model knows about others."
+category: "Research"
+image: "/projects/2-model-editing/architecture.png"
+description: "Can you change one fact without breaking another? I tested neuron-level FiNE edits and layer-level ROME edits in Pythia-6.9B."
 tags: ["PyTorch", "Model Editing", "Causal Tracing", "Transformers"]
 date: "Nov 2025 – Dec 2025"
-repoUrl: "https://github.com/pekingappG/CS182-Project"
 publishDate: 2025-12-10
 ---
 
@@ -15,15 +16,14 @@ publishDate: 2025-12-10
   <figcaption>Conceptual experimental design comparing neuron-level and layer-level editing. This illustration is not a reconstruction of the original code. <a href="/projects/2-model-editing/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>
 
+## What else changes when a model learns a new fact?
 
-## Research question
-When a language model is edited to change one fact, what happens to unrelated knowledge that shares the same internal representations? This project investigates that question through polysemanticity: neurons that participate in more than one concept.
+A neuron can participate in more than one concept. If an edit changes a neuron that several facts depend on, a model may learn the intended update and also lose an answer it previously got right.
 
-## My contribution
-I independently designed and built an experimental framework around Pythia-6.9B. I used causal tracing and collision analysis to locate polysemantic neurons, then compared neuron-level FiNE editing with layer-level ROME editing.
+## Tracing shared representations
 
-## Experimental focus
-The comparison examines collateral effects on non-target knowledge alongside the intended edit. The aim is to understand the tradeoff between targeted changes and robustness, rather than judging an edit only by whether the requested fact changes.
+I designed and built an experimental framework around Pythia-6.9B. I used causal tracing to locate neurons involved in factual predictions, then looked for overlaps between concepts using collision analysis. These overlaps gave me a way to study which unrelated answers might be vulnerable to an edit.
 
-## Outcome and scope
-The framework compares FiNE and ROME on the same model and checks both the target fact and unrelated knowledge. The comparison is specific to Pythia-6.9B and the edits tested here.
+## Checking the side effects
+
+I compared FiNE, which edits individual neurons, with ROME, which edits a layer. For each approach, I checked whether the target answer changed as intended and whether answers to unrelated questions stayed intact. The comparison is specific to this model and the edits tested.

@@ -1,7 +1,9 @@
 ---
 title: "SkinGPT-X: Medical LLM Evaluation and Memory"
 shortTitle: "SkinGPT-X"
-description: "I built an evaluation framework for medical language models and helped design a memory system that lets agents revisit past cases."
+category: "Research"
+image: "/projects/skingpt-x/fig1.png"
+description: "I evaluated medical LLMs on difficult dermatology cases and helped build a memory system that draws on past cases to refine diagnostic guidance."
 tags: ["Medical AI", "LLM Evaluation", "Memory", "RAG"]
 date: "Dec 2025 – Apr 2026"
 publishDate: 2025-12-01
@@ -14,21 +16,19 @@ publishDate: 2025-12-01
   <figcaption>System overview and self-evolving diagnostic memory. Source: <a href="https://arxiv.org/html/2603.26122v1" target="_blank" rel="noopener noreferrer">SkinGPT-X, Fig. 1</a> · <a href="/projects/skingpt-x/fig1.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>
 
-## Research problem
-Medical language models can struggle with complex and low-confidence cases. Understanding those failures is important when designing mechanisms that help a model revisit its initial diagnosis.
+## When common diagnoses dominate
 
-## My contribution
-I was responsible for the evaluation framework, comparing models including Qwen3, MedGemma, and HuLuMed. Through error analysis of complex and low-confidence cases, I identified a tendency to favor common diseases, which informed the exploration of memory-based support.
+I built an evaluation framework to compare Qwen3, MedGemma, HuLuMed, and other medical language models. Looking closely at difficult cases and low-confidence predictions, I found that the models tended to favor common diseases. Could reviewing a similar case help an agent reconsider its first diagnosis?
 
-I also contributed substantially to the design and implementation of the self-evolving memory mechanism, including historical-case retrieval and iterative updates to diagnostic guidance.
+## Learning from reviewed cases
 
-## How the approach works
-The memory mechanism brings prior case experience into diagnostic review. It works alongside the system’s retrieval of medical knowledge, combining case-based experience with supporting knowledge rather than treating them as interchangeable sources.
+I helped design and implement the agent’s self-evolving memory. During review, the agent can retrieve previously confirmed cases alongside medical reference material. The two sources serve different purposes. References supply general medical knowledge, while past cases show how similar findings were interpreted.
 
-Memory knowledge can be updated without retraining the model parameters.
+As more cases are reviewed, the system can update its diagnostic guidance without retraining the underlying model.
 
-## Evaluating the memory mechanism
-The paper evaluates the memory mechanism through comparisons with a memory-free baseline, diagnostic-guideline evolution, and physician review. The figure below reports results from the collaborative research project.
+## How the team evaluated memory
+
+The team compared performance with and without memory on Fitzpatrick-17k and DermNet498. The figure also shows how the guidance evolved and how physicians assessed the results.
 
 <figure>
   <a href="/projects/skingpt-x/fig5.png" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 5 at full size">
@@ -37,5 +37,4 @@ The paper evaluates the memory mechanism through comparisons with a memory-free 
   <figcaption>Memory ablation, guideline evolution, and physician evaluation. Source: <a href="https://arxiv.org/html/2603.26122v1" target="_blank" rel="noopener noreferrer">SkinGPT-X, Fig. 5</a> · <a href="/projects/skingpt-x/fig5.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>
 
-## Research scope
-The figures show results from the full team. My contributions focused on model evaluation, failure analysis, and the design and implementation of the memory system. Whether memory helps specifically on complex cases remains an open question.
+The figures report the team’s results. My work focused on model evaluation, failure analysis, and the memory mechanism. The specific benefit for complex cases remains an open question.
