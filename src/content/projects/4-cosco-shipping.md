@@ -1,6 +1,10 @@
 ---
-title: "Industry-University Collaboration with COSCO SHIPPING Technology"
-description: "Led development of a commodity and shipping intelligence platform connecting vessel, port, freight-rate, and arrival information, with dashboards, controlled natural-language queries, anomaly review, and news analysis."
+title: "Hangmaobao: Shipping Analytics in Plain Language"
+shortTitle: "Hangmaobao"
+order: 2
+status: "Industry collaboration"
+image: "/projects/4-cosco-shipping/architecture.png"
+description: "I led a project with COSCO SHIPPING Technology that lets analysts compare freight rates and port delays, then trace each answer back to its source."
 tags: ["FastAPI", "PostgreSQL", "LangGraph", "NL2SQL", "Maritime Data"]
 date: "Jul 2026 – Sep 2026"
 publishDate: 2026-07-01
@@ -8,30 +12,31 @@ publishDate: 2026-07-01
 
 <figure>
   <a href="/projects/4-cosco-shipping/architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open architecture diagram at full size">
-    <img src="/projects/4-cosco-shipping/architecture.png" sizes="(min-width: 1080px) 1008px, 95vw" srcset="/optimized/projects-4-cosco-shipping-architecture-480.webp 480w, /optimized/projects-4-cosco-shipping-architecture-768.webp 768w, /optimized/projects-4-cosco-shipping-architecture-1024.webp 1024w, /optimized/projects-4-cosco-shipping-architecture-1774.webp 1774w" alt="Current controlled queries and parallel analysis modules, with the planned SQLBot-based next phase shown separately." width="1774" height="887" loading="eager" decoding="async" />
+    <img src="/projects/4-cosco-shipping/architecture.avif" sizes="(min-width: 944px) 896px, calc(100vw - 48px)" srcset="/optimized/4-cosco-shipping-architecture-480.avif 480w, /optimized/4-cosco-shipping-architecture-896.avif 896w, /projects/4-cosco-shipping/architecture.avif 1774w" alt="Current controlled queries and parallel analysis modules, with the planned SQLBot-based next phase shown separately." width="1774" height="887" loading="eager" decoding="async" />
   </a>
   <figcaption>Current controlled queries and parallel analysis modules, with the planned SQLBot-based next phase shown separately. <a href="/projects/4-cosco-shipping/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>
 
+## Making a shipping query auditable
 
-## The problem
-Commodity and shipping analysis draws on information spread across vessel movements, ports, freight rates, and arrivals. Analysts need a way to connect these sources and ask domain-specific questions without manually assembling every query.
+Two freight rates can look comparable even when they cover different weeks or use different definitions. Hangmaobao shows the reporting period, metric definition, and source alongside each result.
 
-## My contribution
-I led development of the Hangmaobao commodity-trading intelligence platform, using FastAPI and PostgreSQL to integrate the core data sources. I built LangGraph workflows that connect data-query and analysis tools through function calling, supporting conversational analytics, sentiment analysis, and anomaly alerts.
+## How the trial handles a question
 
-## Current implementation
-The current local trial runs on local business data. PostgreSQL is an optional integration rather than a requirement of the default runtime. The interface brings together a dashboard, route-chain views, competitor comparisons, anomaly review, natural-language queries, and news analysis.
+A language model can normalize the wording of a question. A local parser then builds a query plan from a list of permitted operations. The system validates that plan before a shared data provider runs it. The language model supplies neither SQL nor the reported figures.
 
-## Controlled natural-language queries
-In the current query workflow, an optional language model normalizes the user’s wording. A local rule parser then constructs and validates an allowlisted query plan, and a shared data provider executes the query. The model does not generate SQL or metric values in this implementation.
+The internal trial uses local business data and can connect to PostgreSQL. Analysts can move between dashboards, route comparisons, competitor analysis, anomaly review, and news.
 
-This separates language interpretation from controlled data access and makes the metric definition, time range, and source available for review.
+## Following an answer back to the data
 
-## Next phase: SQLBot-based analytics
-The planned next phase will build on [DataEase SQLBot](https://github.com/dataease/SQLBot), an open-source LLM- and RAG-based Text-to-SQL system, as the foundation for shipping-domain conversational analytics.
+Suppose an analyst asks which ports had the longest waits last week. The ranking is only a starting point. Selecting a port reveals its daily values and sample counts for that same week. An analyst can check whether one unusual day drove the result, inspect the data cutoff, and export the rows to CSV.
 
-This is the next-phase direction, separate from the current rule-parser and query-plan implementation described above. Domain adaptation and integration remain planned work; the website does not present SQLBot integration as an already delivered capability.
+I also designed the query flow to handle missing evidence. If a question asks for a future arrival count without a supported forecast source, the interface explains which inputs are missing and leaves the number blank.
 
-## Status and scope
-The implementation documentation describes an internal local-data trial. Earlier LangGraph and NL2SQL work forms part of the project history; it should not be confused with the current runtime. This page does not claim measured business impact or production deployment.
+## My engineering work
+
+I used FastAPI and PostgreSQL to integrate the data sources. In earlier prototypes I built LangGraph workflows that called tools for conversational queries, sentiment analysis, and anomaly alerts.
+
+## Next phase with SQLBot
+
+The plan is to adapt [DataEase SQLBot](https://github.com/dataease/SQLBot), an open-source text-to-SQL project, to shipping terminology and integrate it with the platform. The trial has yet to establish the impact on day-to-day business decisions.

@@ -12,8 +12,9 @@ export const GET: APIRoute = async () => {
     ?.toISOString()
     .slice(0, 10);
   const paths = [
-    { path: '/', lastmod: '2026-09-12' },
-    { path: '/about/', lastmod: '2026-09-12' },
+    { path: '/' },
+    { path: '/about/' },
+    { path: '/about/privacy-preserving-imaging/' },
     { path: '/projects/' },
     { path: '/blog/' },
     ...(await getCollection('blog')).map(post => ({ path: `/blog/${post.id}/` })),

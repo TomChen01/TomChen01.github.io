@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 
 @theme {
     --font-sans: "Signika Variable", sans-serif;
@@ -6,7 +6,8 @@
 
 @layer base {
     html {
-        font-size: 18px;
+        font-size: 16px;
+        scroll-padding-top: 105px;
         overflow-x: hidden;
         scroll-behavior: smooth;
     }
@@ -15,6 +16,11 @@
         min-width: 0;
         overflow-x: clip;
     }
+
+    main > :is(article, div) { width: 100%; }
+    h1, h2, h3, h4 { letter-spacing: -.016em; text-wrap: balance; }
+    strong { color: var(--color-gray-900); font-weight: 620; }
+    a { transition: color .18s, background-color .18s; }
 
     img,
     video,
@@ -65,10 +71,8 @@
     }
 
     @media (max-width: 639px) {
-        html {
-            font-size: 16px;
-        }
-
+        html { scroll-padding-top: 66px; }
+        #main-content { padding: 2rem clamp(18px, 5vw, 24px); }
         h1,
         h2,
         h3,
@@ -77,4 +81,24 @@
             overflow-wrap: anywhere;
         }
     }
+}
+
+main h1 {
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 670;
+    letter-spacing: -.028em;
+    line-height: 1.14;
+}
+
+main p a { color: var(--color-blue-700); text-underline-offset: .2em; }
+main p a:hover { text-decoration: underline; }
+::selection { background: var(--color-blue-100); color: var(--color-gray-900); }
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: fade-out 160ms ease-in-out both; }
+    ::view-transition-new(root) { animation: arrive 160ms ease-in-out both; }
+    body > nav { view-transition-name: navigation; }
+    @keyframes fade-out { to { opacity: 0; } }
+    @keyframes arrive { from { opacity: 0; } }
 }

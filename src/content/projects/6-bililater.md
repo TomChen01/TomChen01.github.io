@@ -1,6 +1,10 @@
 ---
-title: "BiliLater: AI-Powered Watch Later Organizer"
-description: "Built a local-first Chromium extension that organizes Bilibili Watch Later videos into AI-generated topics, with support for seven model providers. Added collection visualizations, manual categorization, resumable processing, and user-confirmed cleanup, with settings and classification results stored locally."
+title: "BiliLater, a Bilibili Watch Later Organizer"
+shortTitle: "BiliLater"
+order: 4
+status: "Open source"
+image: "/projects/6-bililater/architecture.png"
+description: "My Chromium extension sorts saved Bilibili videos by topic. It checks descriptions and subtitles only when the title is ambiguous."
 tags: ["JavaScript", "Chrome Manifest V3", "LLM", "Local-First"]
 date: "Sep 2026"
 repoUrl: "https://github.com/TomChen01/bililater"
@@ -9,33 +13,34 @@ publishDate: 2026-09-20
 
 <figure>
   <a href="/projects/6-bililater/architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open architecture diagram at full size">
-    <img src="/projects/6-bililater/architecture.png" sizes="(min-width: 1080px) 1008px, 95vw" srcset="/optimized/projects-6-bililater-architecture-480.webp 480w, /optimized/projects-6-bililater-architecture-768.webp 768w, /optimized/projects-6-bililater-architecture-1024.webp 1024w, /optimized/projects-6-bililater-architecture-1752.webp 1752w" alt="Progressive title, metadata, and subtitle classification, with checkpoints and manual overrides." width="1752" height="897" loading="eager" decoding="async" />
+    <img src="/projects/6-bililater/architecture.avif" sizes="(min-width: 944px) 896px, calc(100vw - 48px)" srcset="/optimized/6-bililater-architecture-480.avif 480w, /optimized/6-bililater-architecture-896.avif 896w, /projects/6-bililater/architecture.avif 1752w" alt="Progressive title, metadata, and subtitle classification, with checkpoints and manual overrides." width="1752" height="897" loading="eager" decoding="async" />
   </a>
   <figcaption>Progressive title, metadata, and subtitle classification, with checkpoints and manual overrides. <a href="/projects/6-bililater/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>
 
+## Sorting a long Watch Later queue
 
-## The problem
-A growing Bilibili Watch Later list becomes difficult to browse by topic. BiliLater turns that queue into a collection that users can classify, inspect, and organize.
+A video title often tells you enough to file it under a topic. A vague title may require the description or even the subtitles. BiliLater reserves those extra steps for videos it cannot confidently classify from the title alone.
 
-## What I built
-I built a Chromium extension using JavaScript and Chrome Manifest V3. It supports AI-generated topic grouping with seven model providers, collection visualizations, and manual categorization.
+## Classifying videos in stages
 
-## The interaction flow
-1. Classify Watch Later videos into topics with a selected model provider.
-2. Inspect the collection and adjust categories manually.
-3. Resume interrupted processing when needed.
-4. Review and confirm cleanup actions before they are applied.
+The extension finds new or changed videos and builds a catalog of candidate topics. It starts with titles, checks each response against the catalog, and uses metadata and then subtitles for the cases that remain uncertain.
 
-## Progressive classification
-The implementation first selects new or changed videos and discovers candidate topics before constructing the topic catalog. Classification then proceeds through titles, additional metadata, and subtitles. Only uncertain items advance to the next evidence stage.
+I implemented the extension in JavaScript with Chrome Manifest V3 and support for seven model providers. Local checkpoints let users resume an interrupted classification run.
 
-Responses are validated against the catalog. Manual overrides take precedence, and local checkpoints allow deferred work to resume. This concentrates deeper processing on the items that need it instead of retrieving subtitles for the entire collection.
+## How many calls does a queue need?
 
-## Key design
-Settings and classification results are stored locally. Manual categorization keeps the user in control of the organization, while resumable processing supports longer classification tasks.
+I tested the batching logic with [two synthetic queues](https://github.com/TomChen01/bililater/blob/main/test/benchmark.test.js). The mock classifier could resolve every title with high confidence.
 
-Local storage describes where settings and results persist; it does not mean that all model inference runs on the device.
+| Pipeline stage | 348 videos | 500 videos |
+| --- | ---: | ---: |
+| Topic discovery | 4 | 5 |
+| Catalog | 1 | 1 |
+| Classification | 7 | 10 |
+| **Total calls** | **12** | **16** |
 
-## Deliverable
-The result is a browser extension that combines topic classification, collection exploration, and user-confirmed organization. The repository provides the implementation and usage information.
+Both runs finished without fetching metadata or subtitles. This verifies that the extension skips unnecessary lookups on clear titles. Real queues with ambiguous names can require more calls, and these tests say nothing about classification accuracy.
+
+## Keeping the viewer in control
+
+Viewers can explore the collection by topic, correct classifications, and review proposed cleanup actions before confirming them. Manual choices take priority over model predictions. Settings and results stay in the browser, while inference can use the selected external provider.

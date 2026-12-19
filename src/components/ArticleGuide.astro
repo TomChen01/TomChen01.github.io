@@ -1,0 +1,54 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props { headings: MarkdownHeading[] }
+const sections = Astro.props.headings.filter(({ depth }) => depth === 2);
+---
+<div class="reading-progress" aria-hidden="true"></div>
+{sections.length > 1 && (
+  <details>
+    <summary>On this page <span class="ml-1 text-gray-500">({sections.length})</span></summary>
+    <ol>
+      {sections.map(({ slug, text }) => (
+        <li><a href={`#${slug}`}>{text}</a></li>
+      ))}
+    </ol>
+  </details>
+)}
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.reading-progress')!;
+  const article = bar.closest('article')!;
+  let end = 0;
+  function updateProgress() {
+    const fraction = end > 0 ? Math.min(1, Math.max(0, window.scrollY / end)) : 0;
+    bar.style.transform = `scaleX(${fraction})`;
+  }
+  function measure() {
+    end = article.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+    updateProgress();
+  }
+  new ResizeObserver(measure).observe(article);
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', measure);
+  measure();
+</script>
+
+<style>
+  .reading-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 11;
+    height: 3px;
+    background: var(--color-blue-500);
+    transform-origin: left;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+  details { border-block: 1px solid var(--color-gray-200); }
+  summary { cursor: pointer; font-weight: 550; padding-block: 12px; }
+  summary:hover, a { color: var(--color-blue-700); }
+  ol { list-style: decimal; padding: 0 0 14px 22px; color: var(--color-gray-500); }
+  a { display: block; padding-block: 6px; }
+  a:hover { text-decoration: underline; text-underline-offset: .2em; }
+</style>

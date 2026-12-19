@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Publication from '../../components/Publication.astro';
+---
+<BaseLayout
+  title="Privacy-Preserving Imaging | Frontiers in Imaging | Hongyi Chen"
+  description="A 2026 review by Zhangtianyi Chen, Hongyi Chen, and Juexiao Zhou on protecting medical images, model updates, and predictions across hospitals."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about/' },
+    { name: 'Privacy-preserving imaging', path: '/about/privacy-preserving-imaging/' },
+  ]}
+>
+  <article class="max-w-4xl mx-auto space-y-8">
+    <a href="/about/#publications" class="inline-flex items-center min-h-11 text-gray-600 hover:text-blue-700">← Publications</a>
+    <Publication paper="imaging" detail />
+    <section class="border-t border-gray-200 pt-8 space-y-4">
+      <h2>What leaves the hospital?</h2>
+      <p>Two hospitals want to train a model together while keeping scans on site. They share model updates instead. How much could someone learn about a patient from those updates, or from the predictions the model returns?</p>
+      <p>In this review, we follow an image from acquisition to model training, prediction, and audit. At each stage, we ask what information is exposed, who can access it, and how to measure whether a safeguard works.</p>
+    </section>
+    <section class="space-y-4">
+      <h2>What I took away</h2>
+      <p>A useful comparison starts with a specific risk. For example, if the goal is to protect the information in a training update, we also need to measure how the protection affects image classification at each hospital. A single average can hide a loss of accuracy at one site or for one patient group.</p>
+    </section>
+    <section class="space-y-4">
+      <h2>My contribution</h2>
+      <p>I helped design the review methodology, investigated the published evidence, contributed to the formal analysis, and co-wrote the first draft.</p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  h2 { font-size: 1.4rem; font-weight: 600; }
+  section p { font-size: 1.125rem; line-height: 1.7; color: var(--color-gray-700); }
+</style>

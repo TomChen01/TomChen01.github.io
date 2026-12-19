@@ -2,34 +2,48 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
-const projects = (await getCollection('projects')).filter((project) => project.data.published).sort(
-	(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
-);
+const projects = (await getCollection('projects', ({ data }) => data.published))
+	.sort((a, b) => a.data.order - b.data.order);
+const groups = ['Research', 'Software & systems'].map(category => ({
+	category,
+	items: projects.filter(project => project.data.category === category),
+})).filter(group => group.items.length);
 ---
 
 <BaseLayout
-	title="AI & Data Science Projects | Hongyi (Tom) Chen"
-	description="Selected AI, machine learning, data systems, and product engineering projects by Hongyi (Tom) Chen."
+	title="AI Research & Software Projects | Hongyi (Tom) Chen"
+	description="Hongyi Chen’s work on MedBERT, medical AI agents, and language model editing, plus software for route planning, shipping analytics, and news ranking."
 	pageType="collection"
+	breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }]}
+	collectionItems={groups.flatMap(group => group.items.map(({ id, data }) => ({
+		name: data.title,
+		path: `/projects/${id}/`,
+		description: data.description,
+	})))}
 >
 	<div class="max-w-4xl mx-auto">
-		<header class="mb-12 text-center md:text-left">
-			<h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">Projects</h1>
-			<p class="text-lg sm:text-xl text-gray-600 max-w-2xl">
-				Selected work in AI, machine learning, data systems, and product engineering.
-			</p>
-		</header>
-
-		<div class="divide-y divide-gray-100 border-y border-gray-100">
-			{projects.map((project) => (
-				<a href={`/projects/${project.id}/`} class="group flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
-					<div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-						<h2 class="text-lg font-semibold text-gray-900 group-hover:text-blue-600">{project.data.title}</h2>
-						<time datetime={project.data.publishDate.toISOString()} class="text-sm text-gray-400 font-mono whitespace-nowrap">{project.data.date}</time>
-					</div>
-					<span aria-hidden="true" class="inline-flex shrink-0 items-center text-sm font-medium text-blue-600">→</span>
-				</a>
-			))}
-		</div>
+		<h1>Projects</h1>
+		{groups.map(({ category, items }) => (
+			<section class="mt-10 sm:mt-12">
+				<h2 class="text-sm font-semibold tracking-widest uppercase text-gray-600 border-b border-gray-300 pb-3">{category}</h2>
+				<ul class="divide-y divide-gray-200">
+					{items.map(({ id, data }) => (
+						<li>
+							<a href={`/projects/${id}/`} class="group grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-2 py-5 md:grid-cols-[14rem_1fr_auto] md:gap-8 md:py-6">
+								<div>
+									<h3 class="text-xl font-semibold leading-tight transition-colors group-hover:text-blue-700 group-focus-visible:text-blue-700">{data.shortTitle ?? data.title}</h3>
+									<div class="mt-1 flex flex-wrap items-baseline gap-x-2 text-sm md:flex-col">
+										<span class="text-gray-500">{data.date}</span>
+										<span class="text-blue-700">{data.status}</span>
+									</div>
+								</div>
+								<p class="col-span-2 md:col-span-1 text-[17px] leading-relaxed text-gray-700">{data.description}</p>
+								<span aria-hidden="true" class="col-start-2 row-start-1 md:col-start-3 text-xl text-gray-500 transition-[translate,color] motion-safe:group-hover:translate-x-1 group-hover:text-blue-700 group-focus-visible:text-blue-700">→</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		))}
 	</div>
 </BaseLayout>

@@ -3,71 +3,144 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-	title="Hongyi Chen (Tom) | Data Science & AI at CUHK-Shenzhen"
-	description="Hongyi Chen (Tom Chen, 陈洪熠), Data Science undergraduate at CUHK-Shenzhen and former UC Berkeley visiting student. Medical AI research, projects, and course notes."
-	metaDescription="Hongyi (Tom) Chen — Data Science undergraduate at CUHK-Shenzhen & UC Berkeley visiting student. Notes, projects, and writing on post-training, agentic AI, and sequential decision-making."
+	title="Hongyi (Tom) Chen 陈洪熠 | Data Science & AI at CUHK-Shenzhen"
+	description="Hongyi (Tom) Chen — Data Science undergraduate at CUHK-Shenzhen & UC Berkeley visiting student. Notes, projects, and writing on post-training, agentic AI, and sequential decision-making."
 	pageType="profile"
-	modifiedTime={new Date('2026-09-12')}
-	keywords={[
-		'陈洪熠',
-		'陈洪熠 港中深',
-		'陈洪熠 香港中文大学深圳',
-		'陈洪熠 香港中文大学（深圳）',
-		'陈洪熠 CUHKSZ',
-		'陈洪熠 gzs',
-		'Hongyi Chen CUHKSZ',
-		'Hongyi Chen GZS',
-	]}
 >
-	<section class="min-h-[62vh] flex flex-col-reverse md:flex-row items-center md:items-start justify-between gap-10 md:gap-12 py-8 sm:py-12 md:py-20">
-		<div class="min-w-0 flex-[3] space-y-6">
-			<h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
-				Hi, I'm Hongyi (Tom) Chen :)
-			</h1>
-			<p class="text-base md:text-lg text-gray-700 leading-relaxed max-w-2xl font-normal">
-				I am a Data Science undergraduate at <strong>CUHK-Shenzhen</strong> and completed a visiting program in Computer Science at <strong>UC Berkeley</strong> in Fall 2025.
-				I’m interested in <strong>post-training</strong>, <strong>agentic AI</strong>, and <strong>sequential decision-making</strong>. I’d like to understand how the feedback an agent receives during training shapes its ability to change course when a plan goes wrong.
+	<section class="intro">
+		<img class="photo" src="/me1.jpg" width="288" height="360" alt="Hongyi Chen at the Berkeley Half Marathon" fetchpriority="high"
+			sizes="(max-width: 700px) 25vw, (max-width: 990px) 29vw, 288px"
+			srcset="/optimized/berkeley-180.avif 180w, /optimized/berkeley-288.avif 288w, /optimized/berkeley-576.avif 576w" />
+		<div class="copy">
+			<h1>Hi, I’m Hongyi (Tom) Chen :)</h1>
+			<p>
+				I’m a Data Science undergraduate at <strong>CUHK-Shenzhen</strong>. In Fall 2025, I studied Computer Science at <strong>UC Berkeley</strong> as a visiting student.
 			</p>
-			<p class="text-base text-gray-700 leading-relaxed">We are living in the singularity 💫.</p>
-			<p class="text-base text-gray-700 leading-relaxed">
-				Explore my <a href="/about/" class="text-blue-700 hover:underline underline-offset-4">research and experience</a>
-				and <a href="/notes/" class="text-blue-700 hover:underline underline-offset-4">AI and machine learning course notes</a>.
+			<p>
+				I’m interested in <strong>post-training</strong>, <strong>agentic AI</strong>, and <strong>sequential decision-making</strong>.
+				I’m especially curious about how agents learn from feedback and decide when to change course.
 			</p>
-			
-			<div class="flex flex-wrap gap-3 sm:gap-4 pt-2">
-				<a href="https://linkedin.com/in/tomchen17" target="_blank" rel="me noopener noreferrer" class="inline-flex items-center gap-2 px-4 sm:px-6 py-2 bg-white border border-gray-900 text-gray-900 font-medium rounded-lg hover:bg-gray-100 transition-colors">
-					LinkedIn 
-                    <svg class="w-4 h-4 text-gray-900" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 21.227.792 22 1.771 22h20.451C23.2 22 24 21.227 24 20.542V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+			<p>We are living in the singularity 💫.</p>
+			<p>
+				Explore my <a href="/projects/">projects</a>, <a href="/notes/">course notes</a>, and <a href="/about/">research experience</a>, or read my <a href="/about/#cv">CV</a>.
+			</p>
+			<div class="socials">
+				<div class="email">
+					<a href="mailto:tomchen0417@gmail.com">
+						<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" /></svg>
+						Email
+					</a>
+					<button hidden type="button" aria-label="Copy email address" title="Copy email address">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+							<rect x="8" y="8" width="13" height="13" rx="2" /><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>
+						</svg>
+					</button>
+					<span role="status"></span>
+				</div>
+				<a href="https://linkedin.com/in/tomchen17" target="_blank" rel="me noopener noreferrer">
+					<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 21.227.792 22 1.771 22h20.451C23.2 22 24 21.227 24 20.542V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+					LinkedIn
 				</a>
-				<a href="https://github.com/TomChen01" target="_blank" rel="me noopener noreferrer" class="inline-flex items-center gap-2 px-4 sm:px-6 py-2 bg-white border border-gray-900 text-gray-900 font-medium rounded-lg hover:bg-gray-100 transition-colors">
+				<a href="https://github.com/TomChen01" target="_blank" rel="me noopener noreferrer">
+					<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
 					GitHub
-                    <svg class="w-4 h-4 text-gray-900" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" /></svg>
 				</a>
-				<a href="mailto:tomchen0417@gmail.com" class="inline-flex items-center gap-2 px-4 sm:px-6 py-2 bg-white border border-gray-900 text-gray-900 font-medium rounded-lg hover:bg-gray-100 transition-colors">
-					Email
-					<svg class="w-4 h-4 text-gray-900" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" /></svg>
-				</a>
-				<a href="https://xhslink.cn/o/6stE2k4RyKW" target="_blank" rel="me noopener noreferrer" class="inline-flex items-center gap-2 px-4 sm:px-6 py-2 bg-white border border-gray-900 text-gray-900 font-medium rounded-lg hover:bg-gray-100 transition-colors">
-					Rednote
+				<a href="https://xhslink.cn/o/6stE2k4RyKW" target="_blank" rel="me noopener noreferrer">
 					<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17 17 7M7 7h10v10" /></svg>
+					Rednote
 				</a>
-			</div>
-		</div>
-		
-		<div class="w-full md:w-auto flex-1 md:flex-none flex justify-center md:justify-end">
-			<div class="relative w-52 h-56 sm:w-60 sm:h-64 md:w-[227px] md:h-[249px] overflow-hidden rounded-2xl shadow-sm">
-				<!-- Placeholder Image -->
-				<img 
-					src="/me1.jpg" sizes="(min-width: 768px) 227px, (min-width: 640px) 270px, 234px" srcset="/optimized/me1-144.webp 144w, /optimized/me1-180.webp 180w, /optimized/me1-240.webp 240w, /optimized/me1-288.webp 288w, /optimized/me1-360.webp 360w, /optimized/me1-480.webp 480w, /optimized/me1-540.webp 540w, /optimized/me1-685.webp 685w"
-					alt="Hongyi (Tom) Chen" 
-					width="685"
-					height="992"
-					loading="eager"
-					decoding="async"
-					fetchpriority="high"
-					class="w-full h-full object-cover"
-				/>
 			</div>
 		</div>
 	</section>
 </BaseLayout>
+
+<script>
+	const copy = document.querySelector<HTMLButtonElement>('.email button')!;
+	const address = document.querySelector<HTMLAnchorElement>('.email a')!.pathname;
+	const feedback = document.querySelector<HTMLElement>('.email [role=status]')!;
+	let timer: number;
+	copy.hidden = false;
+	copy.addEventListener('click', async () => {
+		clearTimeout(timer);
+		try {
+			await navigator.clipboard.writeText(address);
+			feedback.textContent = 'Email copied';
+			timer = window.setTimeout(() => feedback.textContent = '', 1800);
+		} catch {
+			feedback.textContent = address;
+		}
+	});
+	copy.addEventListener('blur', () => feedback.textContent = '');
+</script>
+
+<style>
+	.intro {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 29%;
+		align-items: center;
+		gap: clamp(44px, 7.5vw, 108px);
+		margin-block: auto;
+	}
+	.copy { grid-area: 1 / 1; }
+	h1 { margin-bottom: 24px; font-size: clamp(34px, 4vw, 50px); }
+	.copy p {
+		font-size: clamp(18px, 1.6vw, 20px);
+		line-height: 1.52;
+		margin-top: 15px;
+		color: var(--color-gray-700);
+		text-wrap: pretty;
+	}
+	.copy strong { display: inline-block; }
+	.copy p a { white-space: nowrap; }
+	.photo {
+		display: block;
+		width: 100%;
+		max-width: 288px;
+		justify-self: end;
+		border-radius: 16px;
+	}
+	.socials { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+	.socials > a, .email {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		font-size: 16px;
+		font-weight: 500;
+		padding-inline: 16px;
+		border: 1px solid var(--color-gray-900);
+		border-radius: 8px;
+		background: white;
+	}
+	.email { position: relative; gap: 0; padding: 0; }
+	.email a, .email button:not([hidden]) { display: flex; gap: 8px; align-items: center; justify-content: center; min-height: 42px; }
+	.email a { flex: 1; padding-inline: 12px; border-radius: 8px 0 0 8px; }
+	.email button:not([hidden]) { border-left: 1px solid var(--color-gray-200); width: 40px; cursor: pointer; border-radius: 0 8px 8px 0; }
+	.email [role=status]:not(:empty) {
+		position: absolute; bottom: calc(100% + 6px); left: 0; white-space: nowrap;
+		background: var(--color-gray-900); color: white; padding: 5px 10px; border-radius: 6px;
+		font-size: 14px; user-select: all;
+	}
+	.socials a:hover, .email button:hover { background: var(--color-gray-100); }
+	.socials a[href*="linkedin"] svg { color: #116cc5; }
+	.socials a[href*="xhslink"] svg { color: #eb3152; }
+	@media (max-width: 900px) {
+		.intro { gap: 32px; }
+		.socials { gap: 8px; }
+		.socials a { padding-inline: 9px; }
+	}
+	@media (max-width: 700px) {
+		.intro { grid-template-columns: 1fr 28%; gap: 0 16px; }
+		.copy { display: contents; }
+		.copy > * { grid-column: 1 / -1; }
+		.photo { grid-area: 1 / 2; border-radius: 11px; }
+		.copy h1 { grid-area: 1 / 1; font-size: clamp(26px, 8.2vw, 42px); margin: 0; }
+		.copy p { font-size: 17px; line-height: 1.58; }
+		.copy p:first-of-type { margin-top: 22px; }
+		.socials { margin-top: 20px; gap: 10px; }
+	}
+	@media (max-width: 540px) {
+		.socials { display: grid; grid-template-columns: repeat(2, 1fr); }
+		.socials a { justify-content: center; }
+	}
+</style>

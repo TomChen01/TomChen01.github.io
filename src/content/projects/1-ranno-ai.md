@@ -1,6 +1,10 @@
 ---
 title: "Ranno: Conversational Running Route Planner"
-description: "Built a San Francisco running planner that combines a tool-using AI agent with a shared local routing engine, verifies route constraints, explains measured trade-offs, and supports GPX export and foreground route following."
+shortTitle: "Ranno"
+order: 1
+status: "California pilot"
+image: "/projects/1-ranno-ai/architecture.png"
+description: "Ranno plans runs in English or Chinese. In 119 California test cases, it matched 100 requests directly and offered alternatives for the other 19."
 tags: ["AI Agents", "Graph Routing", "OpenStreetMap", "JavaScript"]
 date: "Oct 2025 – Nov 2026"
 publishDate: 2025-10-15
@@ -8,44 +12,60 @@ publishDate: 2025-10-15
 
 <figure>
   <a href="/projects/1-ranno-ai/architecture.png" target="_blank" rel="noopener noreferrer" aria-label="Open architecture diagram at full size">
-    <img src="/projects/1-ranno-ai/architecture.png" sizes="(min-width: 1080px) 1008px, 95vw" srcset="/optimized/projects-1-ranno-ai-architecture-480.webp 480w, /optimized/projects-1-ranno-ai-architecture-768.webp 768w, /optimized/projects-1-ranno-ai-architecture-1024.webp 1024w, /optimized/projects-1-ranno-ai-architecture-1752.webp 1752w" alt="Conversational and guided planning share a local route engine for constraint checks, preference ranking, measured explanations, and route following." width="1752" height="897" loading="eager" decoding="async" />
+    <img src="/projects/1-ranno-ai/architecture.avif" sizes="(min-width: 944px) 896px, calc(100vw - 48px)" srcset="/optimized/1-ranno-ai-architecture-480.avif 480w, /optimized/1-ranno-ai-architecture-896.avif 896w, /projects/1-ranno-ai/architecture.avif 1752w" alt="Conversational and guided planning share a local route engine for constraint checks, preference ranking, measured explanations, and route following." width="1752" height="897" loading="eager" decoding="async" />
   </a>
   <figcaption>Conversational and guided planning share a local route engine for constraint checks, preference ranking, measured explanations, and route following. <a href="/projects/1-ranno-ai/architecture.png" target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
 </figure>
 
-## From a request to a runnable route
-“Give me a 30-minute loop, avoid stairs, and include some waterfront if there is time” combines a time budget, a route shape, a hard restriction, and an optional preference. Ranno turns these requirements into a measured route on a local snapshot of San Francisco’s pedestrian network.
+## Planning a run in plain language
 
-The current pilot supports English and Chinese, conversational revisions, and a guided planner that works without an API key. Both interfaces use the same local routing engine.
+“Give me a 30-minute loop, avoid stairs, and include some waterfront if there’s time.”
 
-<figure>
+A route that fits the time limit but includes stairs fails this request. A route that misses the waterfront might still work. I built Ranno to distinguish requirements from preferences and check both against a detailed San Francisco street graph and a regional network covering California.
+
+<figure id="demo">
   <a href="/projects/1-ranno-ai/home.png" aria-label="View the Ranno home screen at full size">
-    <img src="/projects/1-ranno-ai/home.png" sizes="(min-width: 1080px) 1008px, 95vw" srcset="/optimized/projects-1-ranno-ai-home-480.webp 480w, /optimized/projects-1-ranno-ai-home-768.webp 768w, /optimized/projects-1-ranno-ai-home-1024.webp 1024w, /optimized/projects-1-ranno-ai-home-1320.webp 1320w" alt="The Ranno running agent with a waterfront loop request in the prompt box beside the San Francisco map." width="1320" height="960" loading="lazy" />
+    <img src="/projects/1-ranno-ai/home.avif" sizes="(min-width: 944px) 896px, calc(100vw - 48px)" srcset="/optimized/1-ranno-ai-home-480.avif 480w, /optimized/1-ranno-ai-home-896.avif 896w, /projects/1-ranno-ai/home.avif 1320w" alt="The Ranno running agent with a waterfront loop request in the prompt box beside the San Francisco map." width="1320" height="960" loading="lazy" />
   </a>
   <figcaption>A runner asks for a 30-minute waterfront loop from the Ferry Building in the conversational planner. Map data © OpenStreetMap contributors.</figcaption>
 </figure>
 
-## An agent grounded in local tools
-The conversational planner supports OpenAI, DeepSeek, and OpenRouter. It can search the local place index, inspect measurements from the previous route, or trial a candidate route before returning a structured request. Each turn allows up to four tool steps; a straightforward request can go directly to final planning.
+Runners can plan in English or Chinese and revise the route in conversation. A guided form offers the same controls without an API key.
 
-The model interprets the request, while the local router checks the final plan. Tool observations return compact measurements rather than route geometry or device coordinates. The guided form provides the same planning controls without a model call.
+## What the agent can check
 
-## Route search, constraints, and trade-offs
-The engine searches pedestrian edges for loops, out-and-backs, and point-to-point routes. It checks endpoints, distance limits, mapped stairs, repeated edges, and requested shoreline coverage before ranking candidates. Time budgets become distance limits using the supplied pace, or an explicitly stated default pace.
+The agent can look up a place, inspect the last route, or test a candidate before proposing a plan. Each turn allows up to four tool calls. The tools return measurements without sending route geometry or device coordinates back to the model.
 
-Ordinary distance targets use a tolerance of the smaller of 5% and 1 km; explicit upper limits use unrounded distance. Shoreline preferences distinguish optional waterfront, mostly coastal routes, and routes whose every edge qualifies as coastal. If requirements conflict, the planner can present up to three verified alternatives and show which requirements would change. The runner must accept an alternative before it replaces the route.
+In the San Francisco pilot, I used the same routing engine for agent trials on the server and final planning in the browser. Both paths check endpoints, distance, mapped stairs, repeated segments, and shoreline coverage. The conversational interface supports OpenAI, DeepSeek, and OpenRouter.
 
-Among eligible candidates, ranking considers route shape and retracing, nearby drinking water and restrooms, and requested terrain, paving, or signal preferences. Municipal lamp records and historical robbery and assault reports also contribute contextual evidence during routing. Unlike the archived demo, these factors are not limited to a summary computed after a Google Directions request.
+## Handling conflicting requests
 
-## Explain the route and take it outside
-The results view connects the map to measured distance, estimated moving time, shoreline coverage, repeated distance, facility offsets, and terrain estimates. It also identifies a longest steady stretch using mapped grade and interruption criteria, with unknown coverage handled explicitly.
+The router searches for loops, out-and-backs, and point-to-point routes. It converts time to distance using the runner’s pace or a stated default. A distance target allows a tolerance of 5% or 1 km, whichever is smaller. A hard upper limit uses the unrounded distance.
 
-Runners can save places, reopen their last route, export or share a GPX track, and use foreground location tracking. Following keeps the planned track fixed; low-accuracy and off-route fixes do not advance progress, and ambiguous rejoining points require a leg selection.
+Runners can treat waterfront access as a preference, request a mostly coastal run, or require every segment to qualify. If the constraints conflict, Ranno can offer up to three checked alternatives and show what each would change. The runner chooses whether to accept one.
 
-## Engineering focus
-The implementation separates language interpretation, structured requests, graph search, and route presentation. Browser-side final planning and server-side agent trials reuse the same planner and alternatives logic, so the agent’s tools are grounded in the route engine used by the interface.
+## From map to run
 
-The original October 2025 prototype used Chrome Prompt API, Gemini Nano, and Google Maps. It is retained in the repository’s legacy directory; the current pilot uses the local pedestrian graph and provider-backed agent described here.
+I ranked eligible routes by shape, retracing, nearby water and restrooms, and preferences for terrain, paving, and traffic signals. The results show estimated moving time, repeated distance, shoreline coverage, and the longest stretch suitable for steady running based on available grade and interruption data.
 
-## Pilot scope
-The project uses bundled map and contextual-data snapshots. Facility access, live closures, actual lighting, and individual safety are not verified. Historical incident proximity and mapped lamp coverage are contextual signals, not a prediction of a runner’s risk. Terrain-derived grades and pace-based durations remain estimates.
+Runners can save places, reopen the last route, export a GPX track, or follow it with the app open. The track stays fixed. Off-route or low-accuracy locations do not advance progress. When a runner rejoins a loop at an ambiguous point, the app asks which leg they are on.
+
+## What the route checks found
+
+I tested two different questions. Did the route satisfy the request? And did its reported length match the distance calculated independently from the returned coordinates?
+
+| Fixed test cases | San Francisco | Regional California |
+| --- | ---: | ---: |
+| Requests | 90 | 29 |
+| Direct matches | 76 | 24 |
+| Requests with alternatives | 14 | 5 |
+| Returned tracks | 94 | 31 |
+| Largest distance discrepancy | 4.55 m | 11.77 m |
+
+One Ocean Beach request required the entire run to stay on the waterfront. Ranno offered a 4.791 km waterfront route starting 619 m from the requested entrance. It showed that walk separately so the runner could decide whether to move the start.
+
+These checks measure agreement with the returned track geometry. They cannot tell me how closely a GPS watch will follow the same path on a real run.
+
+## Pilot limits
+
+The original October 2025 prototype used the Chrome Prompt API, Gemini Nano, and Google Maps. The architecture diagram shows the San Francisco pilot. The California version also uses a statewide road and terrain database. Lamp records and historical incident reports inform ranking, but they cannot establish current lighting or personal safety. Live closures and facility access remain unverified, and grade and duration are estimates.

@@ -1,73 +1,69 @@
 ---
 const links = [
   { text: "Home", href: "/" },
-  { text: "Projects", href: "/projects" },
-  { text: "Notes", href: "/notes" },
-  { text: "Blog", href: "/blog" },
-  { text: "About", href: "/about" },
+  { text: "Projects", href: "/projects/" },
+  { text: "Notes", href: "/notes/" },
+  { text: "Blog", href: "/blog/" },
+  { text: "About", href: "/about/" },
 ];
 
-const currentPath = Astro.url.pathname;
-const isCurrent = (href: string) => currentPath === href || currentPath === `${href}/`;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
-<nav class="w-full flex justify-between items-center py-4 sm:py-5 px-4 sm:px-6 md:px-12 bg-[#1a1a1a] text-white sticky top-0 z-50 border-b border-gray-800">
-  <div class="flex items-center gap-2">
-    <a href="/" class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2" aria-label="Tom Chen — Home">
-      <div class="w-8 h-8 overflow-hidden rounded-full border border-gray-700">
-        <img src="/dybala-avatar.jpg" sizes="36px" srcset="/optimized/dybala-avatar-36.webp 36w, /optimized/dybala-avatar-72.webp 72w, /optimized/dybala-avatar-108.webp 108w" alt="Dybala celebrating for Argentina" width="1080" height="1080" loading="eager" decoding="async" class="w-full h-full object-cover" />
-      </div>
-      <span class="whitespace-nowrap">Tom Chen</span>
+<nav aria-label="Main">
+  <div class="bar">
+    <a href="/" class="brand" aria-label="Tom Chen — Home">
+      <img src="/dybala-avatar.jpg" sizes="(max-width: 640px) 30px, 36px"
+        srcset="/optimized/avatar-36.webp 36w, /optimized/avatar-72.webp 72w, /optimized/avatar-108.webp 108w"
+        alt="" width="36" height="36" class="rounded-full border border-gray-700" />
+      Tom Chen
     </a>
-  </div>
-  
-  <site-menu class="relative">
-    <button type="button" aria-label="Navigation menu" aria-controls="site-links" aria-expanded="false"
-      class="toggle -mr-2 min-h-11 min-w-11 items-center justify-center text-gray-300 hover:text-white">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    </button>
-    <ul id="site-links" class="flex gap-2 text-sm font-medium text-gray-300 md:gap-8 md:text-[22px]">
-      {links.map(link => (
-        <li><a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}
-          class="inline-flex min-h-11 items-center hover:text-white transition-colors">{link.text}</a></li>
+    <ul>
+      {links.map(({ text, href }) => (
+        <li><a href={href} aria-current={path === href ? 'page' : href !== '/' && path.startsWith(href) ? 'location' : undefined}>{text}</a></li>
       ))}
     </ul>
-  </site-menu>
+  </div>
 </nav>
 
 <style>
-  .toggle { display: none; }
-  @media (width < 48rem) {
-    site-menu:defined .toggle { display: inline-flex; }
-    site-menu:defined .toggle[aria-expanded="false"] + ul { display: none; }
-    site-menu:defined ul {
-      position: absolute; top: 100%; right: 0; width: 13rem;
-      flex-direction: column; gap: 0; padding: .5rem;
-      background: #1a1a1a; border: 1px solid #374151; border-radius: .75rem;
-    }
-    site-menu:defined a { display: flex; padding-inline: .75rem; }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #1a1a1a;
+    color: white;
+    border-bottom: 1px solid var(--color-gray-800);
+  }
+  .bar, a, ul { display: flex; align-items: center; }
+  .bar {
+    max-width: 1112px;
+    margin: auto;
+    padding: 14px 24px;
+    justify-content: space-between;
+  }
+  .brand { font-size: 24px; letter-spacing: -.023em; font-weight: 650; gap: 11px; }
+  ul { gap: clamp(22px, 3vw, 40px); font-size: 19px; color: var(--color-gray-300); }
+  a { min-height: 44px; position: relative; }
+  ul a:is(:hover, [aria-current]) { color: white; }
+  [aria-current] { font-weight: 600; }
+  [aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: currentColor;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [aria-current]::after { view-transition-name: active-link; }
+  }
+  @media (max-width: 639px) {
+    nav { top: -48px; }
+    nav:has(.brand:focus-visible) { top: 0; }
+    .bar { flex-direction: column; padding: 4px 8px 2px; }
+    ul { width: 100%; max-width: 440px; gap: 0; justify-content: space-between; font-size: clamp(15px, 4.2vw, 17px); }
+    ul a { justify-content: center; min-width: 44px; padding-inline: clamp(4px, 1.7vw, 12px); }
+    [aria-current]::after { inset-inline: 6px; }
+    .brand { font-size: 20px; gap: 8px; }
+    img { width: 30px; height: 30px; }
   }
 </style>
-
-<script>
-  class SiteMenu extends HTMLElement {
-    connectedCallback() {
-      const button = this.querySelector('button')!;
-      const close = () => button.setAttribute('aria-expanded', 'false');
-      button.addEventListener('click', () => {
-        button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
-      });
-      this.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-          close();
-          button.focus();
-        }
-      });
-      this.addEventListener('focusout', event => {
-        if (!this.contains(event.relatedTarget as Node | null)) close();
-      });
-    }
-  }
-  customElements.define('site-menu', SiteMenu);
-</script>
