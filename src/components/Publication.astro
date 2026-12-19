@@ -1,34 +1,7 @@
 ---
-const papers = {
-  imaging: {
-    title: 'AI algorithms and systems resilient to cyber-attacks for privacy-preserving imaging: a mini review',
-    href: '/about/privacy-preserving-imaging/',
-    venue: 'Frontiers in Imaging',
-    status: '14 Dec 2026',
-    source: 'https://doi.org/10.3389/fimag.2026.1951095',
-    label: 'DOI',
-    pdf: 'https://www.frontiersin.org/journals/imaging/articles/10.3389/fimag.2026.1951095/pdf',
-  },
-  eesh: {
-    title: 'Field-Specific Visual Readouts and Selective VLM Review for In-Car Scene Understanding',
-    href: '/reports/eesh-track-b.pdf',
-    venue: 'ICSE 2027 · ISU-Challenge, Track B',
-    status: 'Provisionally accepted',
-    source: 'https://isu-challenge.github.io/',
-    label: 'Challenge',
-    pdf: '/reports/eesh-track-b.pdf',
-  },
-  skingpt: {
-    title: 'SkinGPT-X: A Self-Evolving Collaborative Multi-Agent System for Transparent and Trustworthy Dermatological Diagnosis',
-    href: '/projects/7-skingpt-x/',
-    venue: 'Nature Communications',
-    status: 'Under review',
-    source: 'https://arxiv.org/abs/2603.26122',
-    label: 'arXiv',
-    pdf: 'https://arxiv.org/pdf/2603.26122',
-  },
-};
-interface Props { paper: keyof typeof papers; detail?: boolean }
+import { papers, type PublicationKey } from '../data/publications';
+
+interface Props { paper: PublicationKey; detail?: boolean }
 const { paper, detail = false } = Astro.props;
 const item = papers[paper];
 ---

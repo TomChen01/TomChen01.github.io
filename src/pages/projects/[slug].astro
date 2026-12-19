@@ -24,6 +24,7 @@ const { title, description, date, status, tags, repoUrl } = project.data;
   description={description}
   pageType="article"
   articleSection="Projects"
+  publications={project.id === '7-skingpt-x' ? ['skingpt'] : []}
   headline={title}
   topics={tags}
   image={project.data.image}

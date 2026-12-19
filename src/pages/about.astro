@@ -2,7 +2,9 @@
 import Portrait from '../components/Portrait.astro';
 import Publication from '../components/Publication.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import type { PublicationKey } from '../data/publications';
 
+const publications: PublicationKey[] = ['imaging', 'eesh', 'skingpt'];
 const experience = [
   {
     "category": "Research",
@@ -61,9 +63,10 @@ const experience = [
 ---
 
 <BaseLayout
-  title="About Hongyi (Tom) Chen | Publications, Research & CV"
-  description="About Hongyi (Tom) Chen — education, publications, research in medical AI and agentic systems, internships, and CV."
+  title="About Hongyi Chen (陈洪熠) | Research, Publications & CV"
+  description="Hongyi (Tom) Chen studies Data Science at CUHK-Shenzhen. Explore his medical AI research, publications, internships, and CV in English or Chinese."
   pageType="profile"
+  publications={publications}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'About Hongyi Chen', path: '/about/' },
@@ -137,9 +140,7 @@ const experience = [
         Publications &amp; Reports
       </h2>
       <div class="space-y-6">
-        <Publication paper="imaging" />
-        <Publication paper="eesh" />
-        <Publication paper="skingpt" />
+        {publications.map(paper => <Publication paper={paper} />)}
       </div>
     </section>
 

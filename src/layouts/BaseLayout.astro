@@ -2,6 +2,7 @@
 import '@fontsource-variable/signika';
 import signika from '@fontsource-variable/signika/files/signika-latin-wght-normal.woff2?url';
 import Navigation from '../components/Navigation.astro';
+import { publicationData, type PublicationKey } from '../data/publications';
 import '../styles/global.css';
 
 interface Props {
@@ -20,6 +21,7 @@ interface Props {
   topics?: string[];
   downloads?: Array<{ name: string; url: string; format: string }>;
   collectionItems?: Array<{ name: string; path: string; description: string }>;
+  publications?: PublicationKey[];
 }
 
 const {
@@ -38,12 +40,14 @@ const {
   topics = [],
   downloads = [],
   collectionItems = [],
+  publications = [],
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString() ?? Astro.url.origin;
 const pageUrl = new URL(Astro.url.pathname, siteUrl).toString();
 const imageUrl = new URL(image ?? '/me1.jpg', siteUrl).toString();
 const personImageUrl = new URL('/me1.jpg', siteUrl).toString();
+const works = publications.map(key => publicationData(key, siteUrl));
 const identityName = 'Hongyi Chen';
 const identityAlternateNames = [
   'Hongyi (Tom) Chen',
@@ -71,6 +75,8 @@ const pageStructuredData = {
   url: pageUrl,
   name: title,
   description,
+  ...(works.length && pageType !== 'webpage' ? { mentions: works } : {}),
+  ...(works.length && pageType === 'webpage' ? { mainEntity: works[0] } : {}),
   ...(pageType === 'profile' && modifiedTime ? { dateModified: modifiedTime.toISOString() } : {}),
   ...(keywords.length > 0 ? { keywords } : {}),
   ...(pageType === 'article' ? {
@@ -179,7 +185,7 @@ const structuredData = {
     pageType === 'profile'
       ? { ...pageStructuredData, mainEntity: { '@id': `${siteUrl}#person` } }
       : pageStructuredData,
-    ...(pageType === 'profile' || pageType === 'article' ? [personStructuredData] : []),
+    ...(pageType === 'profile' || pageType === 'article' || works.length ? [personStructuredData] : []),
     ...(breadcrumbsStructuredData ? [breadcrumbsStructuredData] : []),
   ],
 };
@@ -216,13 +222,13 @@ const structuredData = {
     <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body class="bg-gray-50 text-gray-900 font-sans antialiased min-h-svh flex flex-col">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content"><span data-nosnippet>Skip to main content</span></a>
     <Navigation />
     <main id="main-content" tabindex="-1" class="flex flex-col flex-grow w-full max-w-[1112px] mx-auto px-6 py-10 sm:py-14">
       <slot />
     </main>
     <footer class="border-t border-gray-200 px-4 py-7 text-center text-sm text-gray-500">
-      <p>&copy; {new Date().getFullYear()} Hongyi (Tom) Chen. All rights reserved.</p>
+      <p><span data-nosnippet>&copy; {new Date().getFullYear()} Hongyi (Tom) Chen. All rights reserved.</span></p>
     </footer>
   </body>
 </html>
