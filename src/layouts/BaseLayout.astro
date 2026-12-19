@@ -24,7 +24,7 @@ interface Props {
 
 const {
   title = 'Hongyi (Tom) Chen | Home',
-  description = 'Hongyi (Tom) Chen (陈洪熠) is a Data Science undergraduate at CUHK-Shenzhen, former UC Berkeley visiting student, and MLE Intern.',
+  description = 'Hongyi (Tom) Chen (陈洪熠) is a Data Science undergraduate at CUHK-Shenzhen and former UC Berkeley visiting student.',
   image,
   imageAlt = 'Hongyi Chen at the Berkeley Half Marathon',
   articleSection,
@@ -131,16 +131,6 @@ const personStructuredData = {
   url: new URL('/about/', siteUrl).toString(),
   image: personImageUrl,
   email: 'mailto:tomchen0417@gmail.com',
-  jobTitle: 'MLE Intern',
-  worksFor: {
-    '@type': 'Organization',
-    name: 'Cardinal Operations',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Shanghai',
-      addressCountry: 'CN',
-    },
-  },
   affiliation: {
     '@type': 'CollegeOrUniversity',
     name: 'The Chinese University of Hong Kong, Shenzhen',
