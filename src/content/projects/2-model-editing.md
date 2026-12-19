@@ -2,8 +2,10 @@
 title: "Polysemanticity in LLM Editing with FiNE and ROME"
 shortTitle: "Polysemanticity in LLM Editing"
 category: "Research"
+order: 3
+status: "UC Berkeley · CS 182"
 image: "/projects/2-model-editing/architecture.png"
-description: "Can you change one fact without breaking another? I tested neuron-level FiNE edits and layer-level ROME edits in Pythia-6.9B."
+description: "Can you change one fact without breaking another? I compared neuron-level and layer-level edits in Pythia-6.9B to trace their side effects."
 tags: ["PyTorch", "Model Editing", "Causal Tracing", "Transformers"]
 date: "Nov 2025 – Dec 2025"
 publishDate: 2025-12-10
@@ -27,3 +29,13 @@ I designed and built an experimental framework around Pythia-6.9B. I used causal
 ## Checking the side effects
 
 I compared FiNE, which edits individual neurons, with ROME, which edits a layer. For each approach, I checked whether the target answer changed as intended and whether answers to unrelated questions stayed intact. The comparison is specific to this model and the edits tested.
+
+## How to tell whether an edit worked
+
+Imagine asking a model to change the capital of France from Paris to Lyon. This deliberately fictional edit illustrates the checks I care about.
+
+- **Target.** Does “The capital of France is …” now produce Lyon?
+- **Paraphrase.** Does “Which city is France’s capital?” also produce Lyon?
+- **Preservation.** Does “The Eiffel Tower is in …” still produce Paris? Does the capital of Italy remain Rome?
+
+If the Eiffel Tower moves to Lyon too, a test that checks only the target would miss the damage. These prompts illustrate the evaluation logic. They are not recorded model outputs.

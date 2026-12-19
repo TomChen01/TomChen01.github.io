@@ -2,8 +2,10 @@
 title: "CardioFormer: Clinical Imputation and Troponin Trends"
 shortTitle: "CardioFormer"
 category: "Research"
+order: 1
+status: "Ongoing"
 image: "/projects/8-cardioformer/architecture.png"
-description: "I adapted MedBERT to reconstruct eight clinical fields. A second model predicts troponin trends across five time windows."
+description: "I fine-tuned two MedBERT models. One reconstructs eight clinical fields. The other predicts whether troponin will rise or fall across five time windows."
 tags: ["Medical AI", "EHR", "Model Adaptation", "Evaluation"]
 date: "Apr 2026 – Present"
 publishDate: 2026-04-01
@@ -34,6 +36,21 @@ The second model uses up to 16 recent observations from the same encounter. Each
 
 The model estimates the probability of an increase for five intervals between tests (0–6, 6–12, 12–24, 24–48, and over 48 hours). For example, a repeat test after nine hours contributes to the loss for the 6–12 hour interval alone. The analysis requires a repeat measurement and excludes ties.
 
-## Evaluation status
+## What changed when I balanced the tasks?
 
-I calibrated each interval on a separate group of patients. Development experiments are complete, and model selection and evaluation are still under review. The independent test set remains held out. The models have not been validated for clinical use.
+I ran the original and balanced samplers from the same starting weights with the same training budget. For each of two random seeds, I measured average precision (AP) across the seven history fields and macro F1 for Killip classification on the development set.
+
+| Development metric | Original | Balanced |
+| --- | ---: | ---: |
+| Mean AP, seed 42 | 0.3387 | 0.3474 |
+| Mean AP, seed 43 | 0.3531 | 0.3573 |
+| Killip macro F1, seed 42 | 0.3601 | 0.2917 |
+| Killip macro F1, seed 43 | 0.3152 | 0.2804 |
+
+The small gain in mean AP came with a drop in Killip macro F1 in both runs. For seed 43, the paired 95% confidence interval for the AP difference included zero. I kept the original sampler for the eight-field model.
+
+## How much history does the second model need?
+
+For troponin prediction, I compared the last 16 readings with the full history available at prediction time. I also tested adding age and restarting the sequence after a gap. None produced a consistent overall gain, so I kept the shorter input.
+
+I calibrated each time window on a separate group of patients. These are development findings. The independent test set remains held out, and the models have yet to undergo clinical validation.

@@ -1,4 +1,5 @@
 ---
+import ArticleGuide from '../../components/ArticleGuide.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
@@ -17,7 +18,7 @@ type Props = {
 };
 
 const { note } = Astro.props;
-const { Content } = await render(note);
+const { Content, headings } = await render(note);
 const headline = `${note.data.courseCode}: ${note.data.courseName} Notes`;
 ---
 
@@ -77,6 +78,7 @@ const headline = `${note.data.courseCode}: ${note.data.courseName} Notes`;
       </section>
     )}
 
+    <ArticleGuide headings={headings} />
     <div class="note-content text-base leading-relaxed text-gray-700">
       <Content />
     </div>

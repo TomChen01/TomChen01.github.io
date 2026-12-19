@@ -8,6 +8,8 @@ const projects = defineCollection({
     title: z.string(),
     shortTitle: z.string().optional(),
     category: z.enum(['Research', 'Software & systems']).default('Software & systems'),
+    order: z.number().default(99),
+    status: z.string().optional(),
     image: z.string().optional(),
     description: z.string(),
     tags: z.array(z.string()),

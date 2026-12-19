@@ -9,21 +9,25 @@ const experience = [
       {
         "role": "CardioFormer",
         "href": "/projects/8-cardioformer/",
-        "organization": "w/ Prof. Joshua Zhou",
+        "advisor": "Prof. Joshua Zhou",
+        "profile": "https://www.joshuachou.ink/about/",
         "date": "Apr 2026 – Present",
-        "description": "Exploring <strong>SFT and RLHF</strong> for clinical field imputation and troponin trend prediction with MedBERT."
+        "description": "Fine-tuning <strong>MedBERT</strong> to reconstruct eight clinical fields and predict troponin trends across five time windows."
       },
       {
         "role": "SkinGPT-X",
         "href": "/projects/7-skingpt-x/",
-        "organization": "w/ Prof. Joshua Zhou · (Under review at Nature Communications)",
+        "advisor": "Prof. Joshua Zhou",
+        "profile": "https://www.joshuachou.ink/about/",
+        "paper": "https://arxiv.org/abs/2603.26122",
         "date": "Dec 2025 – Apr 2026",
         "description": "Built a framework to compare medical language models and helped implement <strong>self-evolving memory</strong> for diagnostic review."
       },
       {
         "role": "Polysemanticity in LLM Editing",
         "href": "/projects/2-model-editing/",
-        "organization": "w/ Prof. Anant Sahai",
+        "advisor": "Prof. Anant Sahai",
+        "profile": "https://www2.eecs.berkeley.edu/Faculty/Homepages/sahai.html",
         "date": "Nov – Dec 2025",
         "description": "Compared neuron and layer edits in <strong>Pythia-6.9B</strong> to measure how changing one fact affects unrelated knowledge."
       }
@@ -73,10 +77,10 @@ const experience = [
           About Hongyi (Tom) Chen
         </h1>
         <p class="col-span-2 text-lg sm:text-[19px] text-gray-700 leading-relaxed">
-          I’m Hongyi Chen (<span lang="zh-Hans">陈洪熠</span>), a Data Science undergraduate at <strong>CUHK-Shenzhen</strong>, and I spent Fall 2025 visiting <strong>UC Berkeley</strong> for Computer Science.
+          I’m Hongyi Chen (<span lang="zh-Hans">陈洪熠</span>), a Data Science undergraduate at <strong>CUHK-Shenzhen</strong>. I spent Fall 2025 at <strong>UC Berkeley</strong> as a visiting student in Computer Science.
         </p>
         <p class="col-span-2 text-lg sm:text-[19px] text-gray-700 leading-relaxed">
-          My past work spans medical foundation models and agents, model editing, and time-series forecasting systems. More broadly, I’m interested in <strong>post-training</strong>, <strong>agentic AI</strong>, and <strong>sequential decision-making</strong>—especially how models learn from interaction and feedback. Lately, I’ve been thinking a lot about how feedback during training shapes an agent’s ability to adapt when a plan goes off track.
+          I’ve worked on medical foundation models and agents, model editing, and time-series forecasting. While evaluating medical AI, I noticed that models often favored common diagnoses on difficult cases. What kind of feedback helps an agent learn when to reconsider its first answer? That question connects my interests in <strong>post-training</strong>, <strong>agentic AI</strong>, and <strong>sequential decision-making</strong>.
         </p>
         <p class="col-span-2 text-lg sm:text-[19px] text-gray-700 leading-relaxed">
           I treat this site as an open notebook for <a class="text-blue-700 hover:underline" href="/notes/">course notes</a>, <a class="text-blue-700 hover:underline" href="/projects/">projects</a>, and occasional <a class="text-blue-700 hover:underline" href="/blog/">writing</a>.
@@ -112,13 +116,13 @@ const experience = [
         <div class="absolute top-2 bottom-0 left-0 w-0.5 bg-gray-200"></div>
         <div class="relative pl-8">
           <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-[3px] border-gray-900"></div>
-          <h3 class="text-xl font-semibold text-gray-900">The Chinese University of Hong Kong, Shenzhen</h3>
+          <h3 class="text-xl font-semibold text-gray-900"><a class="hover:text-blue-700 hover:underline underline-offset-4" href="https://www.cuhk.edu.cn/en">The Chinese University of Hong Kong, Shenzhen</a></h3>
           <p class="text-gray-600">B.S. in Data Science and Big Data Technology</p>
           <p class="text-sm text-gray-500 mt-1">2023 – 2027, expected</p>
         </div>
         <div class="relative pl-8">
           <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gray-200 border-2 border-gray-300"></div>
-          <h3 class="text-xl font-semibold text-gray-900">University of California, Berkeley</h3>
+          <h3 class="text-xl font-semibold text-gray-900"><a class="hover:text-blue-700 hover:underline underline-offset-4" href="https://www.berkeley.edu/">University of California, Berkeley</a></h3>
           <p class="text-gray-600">Visiting Student in Computer Science</p>
           <p class="text-sm text-gray-500 mt-1">Fall 2025</p>
         </div>
@@ -148,7 +152,11 @@ const experience = [
                     <span class="text-sm text-gray-500 whitespace-nowrap">{item.date}</span>
                   </div>
                   <p class="text-gray-500 mb-1 text-base">
-                    {item.organization}
+                    {'advisor' in item ? (
+                      <>with <a href={item.profile}>{item.advisor}</a>
+                        {'paper' in item && item.paper && <> · Under review at <em>Nature Communications</em> · <a href={item.paper}>Preprint ↗</a></>}
+                      </>
+                    ) : item.organization}
                   </p>
                   <p class="text-gray-700 text-[17px] leading-relaxed" set:html={item.description}></p>
                 </div>
@@ -188,5 +196,6 @@ const experience = [
 </BaseLayout>
 
 <style>
+  @media (max-width: 639px) { header p { font-size: 17px; line-height: 1.58; } }
   header :global(img) { grid-area: 1 / 2; }
 </style>

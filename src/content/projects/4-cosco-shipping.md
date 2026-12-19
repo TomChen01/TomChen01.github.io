@@ -1,8 +1,10 @@
 ---
 title: "Hangmaobao with COSCO SHIPPING Technology"
 shortTitle: "Hangmaobao"
+order: 2
+status: "Industry collaboration"
 image: "/projects/4-cosco-shipping/architecture.png"
-description: "I led a project with COSCO SHIPPING Technology to let analysts ask about freight rates and vessel movements in plain language and verify each source."
+description: "I led a project with COSCO SHIPPING Technology that lets analysts ask about shipping in plain language and trace each answer back to its source."
 tags: ["FastAPI", "PostgreSQL", "LangGraph", "NL2SQL", "Maritime Data"]
 date: "Jul 2026 – Sep 2026"
 publishDate: 2026-07-01
@@ -24,6 +26,12 @@ An analyst comparing freight rates needs to know which time period, source, and 
 A language model can normalize the wording of a question. A local parser then builds a query plan from a list of permitted operations. The system validates that plan before a shared data provider runs it. Analysts can review the metric definition, time range, and source. The language model supplies neither SQL nor the reported figures.
 
 The internal trial uses local business data and can connect to PostgreSQL. Analysts can move between dashboards, route comparisons, competitor analysis, anomaly review, and news.
+
+## Following an answer back to the data
+
+Suppose an analyst asks which ports had the longest waits last week. The ranking is only a starting point. Selecting a port reveals its daily values and sample counts for that same week. An analyst can check whether one unusual day drove the result, inspect the data cutoff, and export the rows to CSV.
+
+I also designed the query flow to handle missing evidence. If a question asks for a future arrival count without a supported forecast source, the interface explains which inputs are missing and leaves the number blank.
 
 ## My engineering work
 

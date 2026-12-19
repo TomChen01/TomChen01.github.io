@@ -1,4 +1,6 @@
 ---
+import FigureViewer from '../../components/FigureViewer.astro';
+import ArticleGuide from '../../components/ArticleGuide.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
@@ -13,8 +15,8 @@ export async function getStaticPaths() {
 
 type Props = { project: CollectionEntry<'projects'> };
 const { project } = Astro.props;
-const { Content } = await render(project);
-const { title, description, date, publishDate, tags, repoUrl } = project.data;
+const { Content, headings } = await render(project);
+const { title, description, date, status, tags, repoUrl } = project.data;
 ---
 
 <BaseLayout
@@ -36,23 +38,30 @@ const { title, description, date, publishDate, tags, repoUrl } = project.data;
     <header class="space-y-4">
       <a href="/projects/" class="inline-flex min-h-11 items-center text-sm text-gray-500 hover:text-blue-600 transition-colors">← All projects</a>
       <h1 class="text-3xl sm:text-4xl font-bold leading-tight text-gray-900">{title}</h1>
-      <time datetime={publishDate.toISOString()} class="block text-sm text-gray-500">{date}</time>
-      <div class="flex flex-wrap gap-2">
-        {tags.map((tag) => <span class="rounded-md bg-gray-100 px-2 py-1 text-sm text-gray-600">#{tag}</span>)}
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600">
+        <span>{date}</span>
+        <span class="font-medium text-blue-700">{status}</span>
       </div>
       <p class="max-w-3xl text-base sm:text-xl leading-relaxed text-gray-600">{description}</p>
-      {repoUrl && (
-        <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors">View repository ↗</a>
-      )}
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-base">
+        {project.id === '7-skingpt-x' && <a href="https://arxiv.org/abs/2603.26122">Read the paper ↗</a>}
+        {project.id === '5-horizon' && <a href="https://github.com/Thysrael/Horizon/pull/95">Merged pull request ↗</a>}
+        {project.id === '1-ranno-ai' && <a href="#demo">See the planner ↓</a>}
+        {repoUrl && <a href={repoUrl}>Repository ↗</a>}
+      </div>
     </header>
-
-    <div class="project-content border-t border-gray-200 pt-8">
+    <ArticleGuide headings={headings} />
+    <div class="project-content">
       <Content />
     </div>
   </article>
+  <FigureViewer />
 </BaseLayout>
 
 <style>
+  header div:empty { display: none; }
+  header div a { color: var(--color-blue-700); font-weight: 500; }
+  header div a:hover { text-decoration: underline; }
   .project-content :global(figure) { margin: 0 0 2.5rem; }
   .project-content :global(figure img) { display: block; width: 100%; height: auto; border: 1px solid var(--color-gray-200); padding: 1%; background: white; border-radius: 10px; }
   .project-content :global(figcaption) {
@@ -75,6 +84,27 @@ const { title, description, date, publishDate, tags, repoUrl } = project.data;
     line-height: 1.7;
     color: var(--color-gray-700);
   }
+  .project-content :global(table) {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 1.5rem auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .project-content :global(:is(th, td)) {
+    padding: .6rem clamp(.5rem, 2vw, 1.6rem);
+    border-bottom: 1px solid var(--color-gray-200);
+    text-wrap: balance;
+  }
+  .project-content :global(th) { background: var(--color-gray-100); font-weight: 600; }
+  .project-content :global(:is(th, td):first-child) { text-align: left; }
+  .project-content :global(ul) { padding-left: 1.5rem; list-style: disc; }
+  .project-content :global(li) { font-size: 17px; line-height: 1.6; color: var(--color-gray-700); margin-bottom: 0.5rem; }
+  @media (max-width: 639px) {
+    .project-content :global(p) { font-size: 17px; line-height: 1.6; }
+    .project-content :global(table) { font-size: 14px; }
+    .project-content :global(:is(th, td)) { padding: .55rem .35rem; }
+  }
   .project-content :global(ol) { padding-left: 1.5rem; list-style: decimal; }
-  .project-content :global(li) { margin-bottom: 0.5rem; }
 </style>

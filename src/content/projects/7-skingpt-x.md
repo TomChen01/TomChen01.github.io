@@ -2,8 +2,10 @@
 title: "SkinGPT-X: Medical LLM Evaluation and Memory"
 shortTitle: "SkinGPT-X"
 category: "Research"
+order: 2
+status: "Under review"
 image: "/projects/skingpt-x/fig1.png"
-description: "I evaluated medical LLMs on difficult dermatology cases and helped build a memory system that draws on past cases to refine diagnostic guidance."
+description: "I evaluated medical LLMs on difficult dermatology cases and helped build the memory module. In our study, it raised Fitzpatrick-17k accuracy from 68.4% to 70.7%."
 tags: ["Medical AI", "LLM Evaluation", "Memory", "RAG"]
 date: "Dec 2025 – Apr 2026"
 publishDate: 2025-12-01
@@ -26,9 +28,11 @@ I helped design and implement the agent’s self-evolving memory. During review,
 
 As more cases are reviewed, the system can update its diagnostic guidance without retraining the underlying model.
 
-## How the team evaluated memory
+## What changed with memory?
 
-The team compared performance with and without memory on Fitzpatrick-17k and DermNet498. The figure also shows how the guidance evolved and how physicians assessed the results.
+In [our paper](https://arxiv.org/abs/2603.26122), we compared the same system with and without the memory module. On Fitzpatrick-17k, accuracy rose from **68.4% to 70.7%** and weighted F1 from **68.4% to 72.5%**. Figure 5 shows the comparison on both Fitzpatrick-17k and DermNet498.
+
+The comparison measures the combined effect of retrieving earlier cases and updating the guidelines. To isolate the contribution of each, I’d test retrieval and guideline updates separately.
 
 <figure>
   <a href="/projects/skingpt-x/fig5.png" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 5 at full size">

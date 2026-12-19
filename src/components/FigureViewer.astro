@@ -1,0 +1,57 @@
+<dialog aria-label="Project figure">
+  <div class="controls">
+    <button type="button" class="zoom">Zoom in</button>
+    <button type="button" class="close" aria-label="Close image" autofocus>×</button>
+  </div>
+  <div class="viewport" tabindex="0" aria-label="Scrollable image">
+    <img alt="" />
+  </div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('dialog')!;
+  const image = viewer.querySelector('img')!;
+  const zoom = viewer.querySelector<HTMLButtonElement>('.zoom')!;
+  const viewport = viewer.querySelector<HTMLElement>('.viewport')!;
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('figure > a:has(img)')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (viewer.classList.contains('enlarged')) toggleZoom();
+      image.alt = link.querySelector('img')!.alt;
+      image.src = link.href;
+      viewer.showModal();
+    });
+  }
+
+  function toggleZoom() {
+    const enlarged = viewer.classList.toggle('enlarged');
+    zoom.textContent = enlarged ? 'Fit image' : 'Zoom in';
+    viewport.scrollTo(0, 0);
+  }
+  image.addEventListener('click', toggleZoom);
+  zoom.addEventListener('click', toggleZoom);
+  viewer.querySelector('.close')!.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer || event.target === viewport) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    if (!viewer.open) image.removeAttribute('src');
+  });
+</script>
+
+<style>
+  :global(html:has(dialog[open])) { overflow: hidden; }
+  :global(figure > a:has(img)) { display: block; cursor: zoom-in; }
+  dialog { margin: auto; max-width: none; max-height: none; width: 96vw; background: transparent; }
+  dialog::backdrop { background: rgb(10 14 20 / 85%); }
+  .controls { display: flex; justify-content: end; gap: 8px; margin-bottom: 8px; }
+  button { height: 44px; padding: 0 16px; cursor: pointer; background: white; border-radius: 8px; }
+  button:focus-visible { outline-offset: -3px; }
+  .close { font-size: 26px; width: 44px; padding: 0; }
+  .viewport { overflow: auto; max-height: calc(96dvh - 52px); overscroll-behavior: contain; }
+  img { max-height: calc(96dvh - 52px); margin: auto; background: white; cursor: zoom-in; }
+  .enlarged img { max-width: none; max-height: none; min-width: 135vw; cursor: zoom-out; }
+</style>

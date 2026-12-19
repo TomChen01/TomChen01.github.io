@@ -71,6 +71,8 @@
     }
 
     @media (max-width: 639px) {
+        html { scroll-padding-top: 66px; }
+        #main-content { padding: 2rem clamp(18px, 5vw, 24px); }
         h1,
         h2,
         h3,
@@ -94,9 +96,9 @@ main p a:hover { text-decoration: underline; }
 
 @media (prefers-reduced-motion: no-preference) {
     @view-transition { navigation: auto; }
-    ::view-transition-old(root) { animation: fade-out 120ms ease-out both; }
-    ::view-transition-new(root) { animation: arrive 220ms ease-out both; }
+    ::view-transition-old(root) { animation: fade-out 160ms ease-in-out both; }
+    ::view-transition-new(root) { animation: arrive 160ms ease-in-out both; }
     body > nav { view-transition-name: navigation; }
     @keyframes fade-out { to { opacity: 0; } }
-    @keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
+    @keyframes arrive { from { opacity: 0; } }
 }

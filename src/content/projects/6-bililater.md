@@ -1,6 +1,8 @@
 ---
 title: "BiliLater, a Bilibili Watch Later Organizer"
 shortTitle: "BiliLater"
+order: 4
+status: "Open source"
 image: "/projects/6-bililater/architecture.png"
 description: "My Chromium extension sorts saved Bilibili videos by topic. It checks descriptions and subtitles only when the title is ambiguous."
 tags: ["JavaScript", "Chrome Manifest V3", "LLM", "Local-First"]
@@ -25,6 +27,19 @@ A video title often tells you enough to file it under a topic. A vague title may
 The extension finds new or changed videos and builds a catalog of candidate topics. It starts with titles, checks each response against the catalog, and uses metadata and then subtitles for the cases that remain uncertain.
 
 I implemented the extension in JavaScript with Chrome Manifest V3 and support for seven model providers. Local checkpoints let users resume an interrupted classification run.
+
+## How many calls does a queue need?
+
+I tested the batching logic with [two synthetic queues](https://github.com/TomChen01/bililater/blob/main/test/benchmark.test.js). The mock classifier could resolve every title with high confidence.
+
+| Pipeline stage | 348 videos | 500 videos |
+| --- | ---: | ---: |
+| Topic discovery | 4 | 5 |
+| Catalog | 1 | 1 |
+| Classification | 7 | 10 |
+| **Total calls** | **12** | **16** |
+
+Both runs finished without fetching metadata or subtitles. This verifies that the extension skips unnecessary lookups on clear titles. Real queues with ambiguous names can require more calls, and these tests say nothing about classification accuracy.
 
 ## Keeping the viewer in control
 
