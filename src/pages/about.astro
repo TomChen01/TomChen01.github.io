@@ -1,6 +1,6 @@
 ---
 import Portrait from '../components/Portrait.astro';
-import ImagingPaper from '../components/ImagingPaper.astro';
+import Publication from '../components/Publication.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const experience = [
@@ -20,7 +20,6 @@ const experience = [
         "href": "/projects/7-skingpt-x/",
         "advisor": "Prof. Joshua Zhou",
         "profile": "https://www.joshuachou.ink/about/",
-        "paper": "https://arxiv.org/abs/2603.26122",
         "date": "Dec 2025 – Apr 2026",
         "description": "Built a framework to compare medical language models and helped implement <strong>self-evolving memory</strong> for diagnostic review."
       },
@@ -135,9 +134,13 @@ const experience = [
         <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8m-8 4h5"/>
         </svg>
-        Publications
+        Publications &amp; Reports
       </h2>
-      <ImagingPaper />
+      <div class="space-y-6">
+        <Publication paper="imaging" />
+        <Publication paper="eesh" />
+        <Publication paper="skingpt" />
+      </div>
     </section>
 
     <!-- Experience -->
@@ -164,9 +167,7 @@ const experience = [
                   </div>
                   <p class="text-gray-500 mb-1 text-base">
                     {'advisor' in item ? (
-                      <>with <a href={item.profile}>{item.advisor}</a>
-                        {'paper' in item && item.paper && <> · Under review at <em>Nature Communications</em> · <a href={item.paper}>Preprint ↗</a></>}
-                      </>
+                      <>with <a href={item.profile}>{item.advisor}</a></>
                     ) : item.organization}
                   </p>
                   <p class="text-gray-700 text-[17px] leading-relaxed" set:html={item.description}></p>

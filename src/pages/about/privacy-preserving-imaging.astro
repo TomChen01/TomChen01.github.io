@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ImagingPaper from '../../components/ImagingPaper.astro';
+import Publication from '../../components/Publication.astro';
 ---
 <BaseLayout
   title="Privacy-Preserving Imaging | Frontiers in Imaging | Hongyi Chen"
@@ -11,9 +11,9 @@ import ImagingPaper from '../../components/ImagingPaper.astro';
     { name: 'Privacy-preserving imaging', path: '/about/privacy-preserving-imaging/' },
   ]}
 >
-  <article class="max-w-3xl mx-auto space-y-8">
+  <article class="max-w-4xl mx-auto space-y-8">
     <a href="/about/#publications" class="inline-flex items-center min-h-11 text-gray-600 hover:text-blue-700">← Publications</a>
-    <ImagingPaper detail />
+    <Publication paper="imaging" detail />
     <section class="border-t border-gray-200 pt-8 space-y-4">
       <h2>What leaves the hospital?</h2>
       <p>Two hospitals want to train a model together while keeping scans on site. They share model updates instead. How much could someone learn about a patient from those updates, or from the predictions the model returns?</p>
