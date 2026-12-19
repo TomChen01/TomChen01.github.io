@@ -24,7 +24,7 @@ Several reports on a major event can all score highly, even after duplicate arti
 
 ## Where the filter runs
 
-I added Balanced Digest in [Horizon PR #95](https://github.com/Thysrael/Horizon/pull/95), merged on June 9, 2026. Horizon first scores the articles. My filter walks the qualifying articles in score order, enforces limits across related categories, and stops when the digest is full. Only the selected stories go on to enrichment and summarization.
+Horizon scores the articles first. My Balanced Digest filter walks the qualifying articles in score order, enforces limits across related categories, and stops when the digest is full. Only the selected stories go on to enrichment and summarization.
 
 ## A four-story example
 

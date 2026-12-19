@@ -40,12 +40,13 @@ const { title, description, date, status, tags, repoUrl } = project.data;
       <h1 class="text-3xl sm:text-4xl font-bold leading-tight text-gray-900">{title}</h1>
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600">
         <span>{date}</span>
-        <span class="font-medium text-blue-700">{status}</span>
+        {project.id === '5-horizon'
+          ? <a href="https://github.com/Thysrael/Horizon/pull/95">{status} ↗</a>
+          : <span class="font-medium text-blue-700">{status}</span>}
       </div>
       <p class="max-w-3xl text-base sm:text-xl leading-relaxed text-gray-600">{description}</p>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-base">
         {project.id === '7-skingpt-x' && <a href="https://arxiv.org/abs/2603.26122">Read the paper ↗</a>}
-        {project.id === '5-horizon' && <a href="https://github.com/Thysrael/Horizon/pull/95">Merged pull request ↗</a>}
         {project.id === '1-ranno-ai' && <a href="#demo">See the planner ↓</a>}
         {repoUrl && <a href={repoUrl}>Repository ↗</a>}
       </div>

@@ -1,10 +1,10 @@
 ---
-title: "Hangmaobao with COSCO SHIPPING Technology"
+title: "Hangmaobao: Shipping Analytics in Plain Language"
 shortTitle: "Hangmaobao"
 order: 2
 status: "Industry collaboration"
 image: "/projects/4-cosco-shipping/architecture.png"
-description: "I led a project with COSCO SHIPPING Technology that lets analysts ask about shipping in plain language and trace each answer back to its source."
+description: "I led a project with COSCO SHIPPING Technology that lets analysts compare freight rates and port delays, then trace each answer back to its source."
 tags: ["FastAPI", "PostgreSQL", "LangGraph", "NL2SQL", "Maritime Data"]
 date: "Jul 2026 – Sep 2026"
 publishDate: 2026-07-01
@@ -19,11 +19,11 @@ publishDate: 2026-07-01
 
 ## Making a shipping query auditable
 
-An analyst comparing freight rates needs to know which time period, source, and metric produced each number. I led development of Hangmaobao with COSCO SHIPPING Technology to bring vessel movements, ports, freight rates, and arrivals into a shared interface.
+Two freight rates can look comparable even when they cover different weeks or use different definitions. Hangmaobao shows the reporting period, metric definition, and source alongside each result.
 
 ## How the trial handles a question
 
-A language model can normalize the wording of a question. A local parser then builds a query plan from a list of permitted operations. The system validates that plan before a shared data provider runs it. Analysts can review the metric definition, time range, and source. The language model supplies neither SQL nor the reported figures.
+A language model can normalize the wording of a question. A local parser then builds a query plan from a list of permitted operations. The system validates that plan before a shared data provider runs it. The language model supplies neither SQL nor the reported figures.
 
 The internal trial uses local business data and can connect to PostgreSQL. Analysts can move between dashboards, route comparisons, competitor analysis, anomaly review, and news.
 
@@ -35,7 +35,7 @@ I also designed the query flow to handle missing evidence. If a question asks fo
 
 ## My engineering work
 
-I used FastAPI and PostgreSQL to integrate the data sources. In earlier prototypes I built LangGraph workflows that called tools for conversational queries, sentiment analysis, and anomaly alerts. The current trial uses the local parser described above.
+I used FastAPI and PostgreSQL to integrate the data sources. In earlier prototypes I built LangGraph workflows that called tools for conversational queries, sentiment analysis, and anomaly alerts.
 
 ## Next phase with SQLBot
 

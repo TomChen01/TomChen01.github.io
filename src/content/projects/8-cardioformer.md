@@ -3,7 +3,7 @@ title: "CardioFormer: Clinical Imputation and Troponin Trends"
 shortTitle: "CardioFormer"
 category: "Research"
 order: 1
-status: "Ongoing"
+status: "Model evaluation"
 image: "/projects/8-cardioformer/architecture.png"
 description: "I fine-tuned two MedBERT models. One reconstructs eight clinical fields. The other predicts whether troponin will rise or fall across five time windows."
 tags: ["Medical AI", "EHR", "Model Adaptation", "Evaluation"]

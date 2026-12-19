@@ -19,11 +19,11 @@ type Props = {
 
 const { note } = Astro.props;
 const { Content, headings } = await render(note);
-const headline = `${note.data.courseCode}: ${note.data.courseName} Notes`;
+const headline = `${note.data.courseCode}: ${note.data.courseName}`;
 ---
 
 <BaseLayout
-  title={`${note.data.seoTitle ?? `${headline} | ${note.data.institution}`} | Hongyi Chen`}
+  title={`${note.data.seoTitle ?? `${headline} Notes | ${note.data.institution}`} | Hongyi Chen`}
   description={note.data.description}
   pageType="article"
   articleSection="Course Notes"
@@ -49,9 +49,8 @@ const headline = `${note.data.courseCode}: ${note.data.courseName} Notes`;
       </a>
       <div class="space-y-3">
         <p class="text-sm font-semibold tracking-wide text-blue-700">{note.data.courseCode}</p>
-        <h1 class="text-3xl sm:text-4xl font-bold leading-tight text-gray-900">{headline}</h1>
+        <h1 class="text-3xl sm:text-4xl font-bold leading-tight text-gray-900">{note.data.courseName}</h1>
         <p class="text-base text-gray-600">{note.data.institution} · {note.data.term}</p>
-        <p class="text-base leading-relaxed text-gray-600">{note.data.description}</p>
       </div>
     </header>
     {(note.data.pdfUrl || note.data.sourceUrl) && (
@@ -62,7 +61,7 @@ const headline = `${note.data.courseCode}: ${note.data.courseName} Notes`;
               href={note.data.pdfUrl}
               class="inline-flex min-h-11 items-center rounded-full bg-gray-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-600 transition-colors"
             >
-              Read {note.data.courseCode} notes (PDF)
+              Read PDF
             </a>
           )}
           {note.data.sourceUrl && (
@@ -85,7 +84,7 @@ const headline = `${note.data.courseCode}: ${note.data.courseName} Notes`;
 
     <footer class="border-t border-gray-200 pt-5 space-y-1 text-sm text-gray-500">
       <p>
-        Notes by <a href="/about/" rel="author" class="font-medium hover:text-blue-600">Hongyi (Tom) Chen</a>
+        By <a href="/about/" rel="author" class="font-medium hover:text-blue-600">Hongyi (Tom) Chen</a>
       </p>
       <p>Unofficial course materials; content may contain errors.</p>
     </footer>
