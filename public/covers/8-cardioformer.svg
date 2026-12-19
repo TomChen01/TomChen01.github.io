@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 216" fill="none">
   <defs>
     <pattern id="grid" patternUnits="userSpaceOnUse" width="24" height="24">
-      <path d="M0 24V0H24" stroke="#56616b" stroke-width=".75" opacity=".5"/>
-      <circle r="1" fill="#788691"/>
+      <path d="M0 24V0H24" stroke="#b0d6d8" stroke-width=".75" opacity=".5"/>
+      <circle r="1" fill="#92bcbf"/>
     </pattern>
     <radialGradient id="light">
-      <stop stop-color="#1f3941"/><stop offset="1" stop-color="#121417"/>
+      <stop stop-color="#f4ffff"/><stop offset="1" stop-color="#e2f3f3"/>
     </radialGradient>
     <linearGradient id="signal">
-      <stop stop-color="#4f9697"/><stop offset=".52" stop-color="#81fff0"/><stop offset="1" stop-color="#3ca9a9"/>
+      <stop stop-color="#61b2b4"/><stop offset=".52" stop-color="#008681"/><stop offset="1" stop-color="#43afad"/>
     </linearGradient>
     <path id="beat" d="M-5 114H28Q42 114 49 103T63 114H88L100 92L112 136L124 114H167Q178 114 185 97T202 114H215L224 137L240 36L254 164L267 114H286Q297 114 307 92T330 114H371L383 103L390 124L400 114H425Q436 114 441 106T455 114H485"/>
-    <g id="lines" stroke="#71838c" stroke-width="1">
+    <g id="lines" stroke="#61b2b4" stroke-width="1">
       <use href="#beat" y="10" opacity=".42"/>
       <use href="#beat" y="20" opacity=".32"/>
       <use href="#beat" y="30" opacity=".21"/>
@@ -22,9 +22,9 @@
   <rect width="480" height="216" fill="url(#grid)"/>
   <use href="#lines" transform="translate(-25 21) scale(1 .95)"/>
   <use href="#lines" transform="translate(25 194) scale(1 -.9)"/>
-  <path d="M240 0V216" stroke="#60f3e3" stroke-dasharray="2 5" opacity=".5"/>
-  <use href="#beat" stroke="#57ffee" stroke-width="9" opacity=".07"/>
+  <path d="M240 0V216" stroke="#13ab9c" stroke-dasharray="2 5" opacity=".5"/>
+  <use href="#beat" stroke="#009c93" stroke-width="9" opacity=".07"/>
   <use href="#beat" stroke="url(#signal)" stroke-width="3.3" stroke-linejoin="round"/>
-  <circle cx="240" cy="36" r="13" fill="#62efdc" opacity=".15"/>
-  <circle cx="240" cy="36" r="4.5" fill="#fff" stroke="#67eade" stroke-width="2"/>
+  <circle cx="240" cy="36" r="13" fill="#00af99" opacity=".15"/>
+  <circle cx="240" cy="36" r="4.5" fill="#fff" stroke="#00867d" stroke-width="2"/>
 </svg>

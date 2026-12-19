@@ -12,7 +12,9 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 <nav aria-label="Main">
   <div class="bar">
     <a href="/" class="brand" aria-label="Tom Chen — Home">
-      <img src="/favicon.svg" alt="" width="36" height="36" />
+      <img src="/dybala-avatar.jpg" sizes="(max-width: 640px) 30px, 36px"
+        srcset="/optimized/avatar-36.webp 36w, /optimized/avatar-72.webp 72w, /optimized/avatar-108.webp 108w"
+        alt="" width="36" height="36" class="rounded-full border border-gray-700" />
       Tom Chen
     </a>
     <ul>
@@ -28,8 +30,9 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
     position: sticky;
     top: 0;
     z-index: 10;
-    background: var(--color-paper);
-    border-bottom: 1px solid var(--color-gray-200);
+    background: #1a1a1a;
+    color: white;
+    border-bottom: 1px solid var(--color-gray-800);
   }
   .bar, a, ul { display: flex; align-items: center; }
   .bar {
@@ -38,11 +41,10 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
     padding: 14px 24px;
     justify-content: space-between;
   }
-  .brand img { mix-blend-mode: multiply; }
-  .brand { font-size: 22px; letter-spacing: -.023em; font-weight: 650; gap: 11px; }
-  ul { gap: clamp(22px, 3vw, 40px); font-size: 17px; color: var(--color-gray-600); }
+  .brand { font-size: 24px; letter-spacing: -.023em; font-weight: 650; gap: 11px; }
+  ul { gap: clamp(22px, 3vw, 40px); font-size: 19px; color: var(--color-gray-300); }
   a { min-height: 44px; position: relative; }
-  ul a:is(:hover, [aria-current]) { color: var(--color-gray-900); }
+  ul a:is(:hover, [aria-current]) { color: white; }
   [aria-current] { font-weight: 600; }
   [aria-current]::after {
     content: "";

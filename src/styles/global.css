@@ -2,15 +2,6 @@
 
 @theme {
     --font-sans: "Signika Variable", sans-serif;
-    --color-paper: #fcfcfd;
-    --color-gray-100: #f2f3f5;
-    --color-gray-200: #e1e3e7;
-    --color-gray-500: #666c76;
-    --color-gray-600: #505660;
-    --color-gray-700: #393f49;
-    --color-gray-900: #121418;
-    --color-blue-600: #265bc2;
-    --color-blue-700: #214ba0;
 }
 
 @layer base {
@@ -97,14 +88,9 @@ main h1 {
     line-height: 1.14;
 }
 
-main p a {
-    text-decoration: underline;
-    text-decoration-color: #aab0ba;
-    text-underline-offset: .2em;
-    text-decoration-thickness: 1px;
-}
-main p a:hover { color: var(--color-blue-600); text-decoration-color: currentColor; }
-::selection { background: #dce6f5; color: #121418; }
+main p a { color: var(--color-blue-700); text-underline-offset: .2em; }
+main p a:hover { text-decoration: underline; }
+::selection { background: var(--color-blue-100); color: var(--color-gray-900); }
 
 @media (prefers-reduced-motion: no-preference) {
     @view-transition { navigation: auto; }
