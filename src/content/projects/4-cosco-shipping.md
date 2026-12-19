@@ -1,6 +1,7 @@
 ---
-title: "Industry-University Collaboration with COSCO SHIPPING Technology"
-description: "Led development of a commodity and shipping intelligence platform connecting vessel, port, freight-rate, and arrival information, with dashboards, controlled natural-language queries, anomaly review, and news analysis."
+title: "Hangmaobao: Shipping Analytics with COSCO SHIPPING Technology"
+shortTitle: "Hangmaobao · COSCO SHIPPING Technology"
+description: "I led development of a shipping analytics platform where analysts can ask questions about vessel movements, port arrivals and freight rates."
 tags: ["FastAPI", "PostgreSQL", "LangGraph", "NL2SQL", "Maritime Data"]
 date: "Jul 2026 – Sep 2026"
 publishDate: 2026-07-01
@@ -21,7 +22,7 @@ Commodity and shipping analysis draws on information spread across vessel moveme
 I led development of the Hangmaobao commodity-trading intelligence platform, using FastAPI and PostgreSQL to integrate the core data sources. I built LangGraph workflows that connect data-query and analysis tools through function calling, supporting conversational analytics, sentiment analysis, and anomaly alerts.
 
 ## Current implementation
-The current local trial runs on local business data. PostgreSQL is an optional integration rather than a requirement of the default runtime. The interface brings together a dashboard, route-chain views, competitor comparisons, anomaly review, natural-language queries, and news analysis.
+The internal trial runs on local business data. It can also connect to PostgreSQL. The interface brings together a dashboard, route-chain views, competitor comparisons, anomaly review, natural-language queries, and news analysis.
 
 ## Controlled natural-language queries
 In the current query workflow, an optional language model normalizes the user’s wording. A local rule parser then constructs and validates an allowlisted query plan, and a shared data provider executes the query. The model does not generate SQL or metric values in this implementation.
@@ -31,7 +32,7 @@ This separates language interpretation from controlled data access and makes the
 ## Next phase: SQLBot-based analytics
 The planned next phase will build on [DataEase SQLBot](https://github.com/dataease/SQLBot), an open-source LLM- and RAG-based Text-to-SQL system, as the foundation for shipping-domain conversational analytics.
 
-This is the next-phase direction, separate from the current rule-parser and query-plan implementation described above. Domain adaptation and integration remain planned work; the website does not present SQLBot integration as an already delivered capability.
+The current trial still uses the rule parser. Adapting SQLBot to shipping terminology and integrating it with the platform are the next steps.
 
 ## Status and scope
-The implementation documentation describes an internal local-data trial. Earlier LangGraph and NL2SQL work forms part of the project history; it should not be confused with the current runtime. This page does not claim measured business impact or production deployment.
+The current trial uses local data. LangGraph and NL2SQL were part of earlier prototypes. The trial has yet to establish how the platform affects day-to-day business decisions.

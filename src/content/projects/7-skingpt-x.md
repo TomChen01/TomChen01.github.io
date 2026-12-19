@@ -1,6 +1,7 @@
 ---
 title: "SkinGPT-X: Medical LLM Evaluation and Memory"
-description: "Built a medical-model evaluation framework and contributed to a self-evolving memory mechanism that combines historical cases with iterative diagnostic guidance."
+shortTitle: "SkinGPT-X"
+description: "I built an evaluation framework for medical language models and helped design a memory system that lets agents revisit past cases."
 tags: ["Medical AI", "LLM Evaluation", "Memory", "RAG"]
 date: "Dec 2025 – Apr 2026"
 publishDate: 2025-12-01
@@ -37,4 +38,4 @@ The paper evaluates the memory mechanism through comparisons with a memory-free 
 </figure>
 
 ## Research scope
-My work focused on evaluation and memory design and implementation within the broader research project. This page does not attribute the entire system to me or report an unverified improvement on the complex-case subset.
+The figures show results from the full team. My contributions focused on model evaluation, failure analysis, and the design and implementation of the memory system. Whether memory helps specifically on complex cases remains an open question.

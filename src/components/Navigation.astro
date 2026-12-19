@@ -12,8 +12,7 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 <nav aria-label="Main">
   <div class="bar">
     <a href="/" class="brand" aria-label="Tom Chen — Home">
-      <img src="/dybala-avatar.jpg" sizes="(max-width: 640px) 30px, 36px" srcset="/optimized/avatar-32.webp 32w, /optimized/avatar-64.webp 64w, /optimized/avatar-96.webp 96w"
-        alt="" width="36" height="36" class="rounded-full" />
+      <img src="/favicon.svg" alt="" width="36" height="36" />
       Tom Chen
     </a>
     <ul>
@@ -30,34 +29,27 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
     top: 0;
     z-index: 10;
     background: var(--color-paper);
+    border-bottom: 1px solid var(--color-gray-200);
   }
   .bar, a, ul { display: flex; align-items: center; }
   .bar {
     max-width: 1112px;
     margin: auto;
-    padding: 18px 24px;
+    padding: 14px 24px;
     justify-content: space-between;
-    position: relative;
   }
-  .bar::after {
-    content: "";
-    position: absolute;
-    inset: auto 24px 0;
-    border-bottom: 1px solid var(--color-gray-200);
-  }
-  .brand { font-size: 24px; letter-spacing: -.023em; font-weight: 650; gap: 11px; }
-  ul { gap: clamp(22px, 3vw, 40px); font-size: 18px; color: var(--color-gray-600); }
+  .brand img { mix-blend-mode: multiply; }
+  .brand { font-size: 22px; letter-spacing: -.023em; font-weight: 650; gap: 11px; }
+  ul { gap: clamp(22px, 3vw, 40px); font-size: 17px; color: var(--color-gray-600); }
   a { min-height: 44px; position: relative; }
-  ul a:is(:hover, [aria-current]) { color: var(--color-blue-600); }
+  ul a:is(:hover, [aria-current]) { color: var(--color-gray-900); }
   [aria-current] { font-weight: 600; }
   [aria-current]::after {
     content: "";
     position: absolute;
-    inset: auto -2px 4px;
-    height: 6px;
-    border-top: 3px solid;
-    border-radius: 50%;
-    transform: rotate(-3deg);
+    inset: auto 0 0;
+    height: 2px;
+    background: currentColor;
   }
   @media (prefers-reduced-motion: no-preference) {
     [aria-current]::after { view-transition-name: active-link; }

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 216" fill="none">
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="14" height="14">
+      <circle cx="7" cy="7" r=".9" fill="#5e606e"/>
+    </pattern>
+    <radialGradient id="light"><stop stop-color="#3e3557"/><stop offset="1" stop-color="#141519"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a598d9" stop-opacity=".51"/><stop offset=".52" stop-color="#4c4270" stop-opacity=".84"/><stop offset="1" stop-color="#927cd7" stop-opacity=".65"/>
+    </linearGradient>
+    <path id="sheet" d="M123 64Q116 61 123 58L233 14Q240 11 247 14L357 58Q364 61 357 64L247 108Q240 111 233 108Z"/>
+    <g id="layer">
+      <use href="#sheet" fill="url(#glass)" stroke="#c6b7ff" stroke-width="1.4"/>
+      <path d="M150 73L270 25M180 85L300 37M210 97L330 49M150 49L270 97M180 37L300 85M210 25L330 73" stroke="#d5c9ff" opacity=".35"/>
+      <path d="M180 61L240 37L300 61L240 85Z" fill="#c7adff" opacity=".22"/>
+    </g>
+  </defs>
+  <rect width="480" height="216" fill="url(#light)"/>
+  <rect width="480" height="216" fill="url(#dots)" opacity=".62"/>
+  <path d="M0 13L480 205M0 205L480 13M0 61L480 253M0 157L480-35M0 253L480 61M0-35L480 157" stroke="#695f87" opacity=".35"/>
+  <use href="#layer" y="92" opacity=".54"/>
+  <use href="#layer" y="62" opacity=".72"/>
+  <use href="#layer" y="32"/>
+  <path d="M180 93L240 117L300 93M240 117V181M180 93V156M300 93V156" stroke="#c6adff" stroke-width="1.4" stroke-dasharray="3 4"/>
+  <path d="M180 93L240 69L300 93" stroke="#e2d5ff" stroke-width="2"/>
+  <g fill="#e7dbff" stroke="#b492ff" stroke-width="2">
+    <circle cx="180" cy="93" r="4.5"/><circle cx="300" cy="93" r="4.5"/><circle cx="240" cy="69" r="5"/><circle cx="240" cy="117" r="4.5"/>
+  </g>
+</svg>

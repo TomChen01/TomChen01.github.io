@@ -1,6 +1,7 @@
 ---
 title: "LLM Polysemanticity Study"
-description: "Designed a Pythia-6.9B evaluation framework using causal tracing and collision analysis to locate polysemantic neurons and compare the collateral damage of neuron-level FiNE editing with layer-level ROME editing."
+shortTitle: "Polysemanticity in LLM Editing"
+description: "I used causal tracing in Pythia-6.9B to study how editing one fact can change what a model knows about others."
 tags: ["PyTorch", "Model Editing", "Causal Tracing", "Transformers"]
 date: "Nov 2025 – Dec 2025"
 repoUrl: "https://github.com/pekingappG/CS182-Project"
@@ -25,4 +26,4 @@ I independently designed and built an experimental framework around Pythia-6.9B.
 The comparison examines collateral effects on non-target knowledge alongside the intended edit. The aim is to understand the tradeoff between targeted changes and robustness, rather than judging an edit only by whether the requested fact changes.
 
 ## Outcome and scope
-The work produced an experimental framework and a comparison of the two editing approaches within the project’s setup. Findings from this setup should not be interpreted as a universal ranking of the methods.
+The framework compares FiNE and ROME on the same model and checks both the target fact and unrelated knowledge. The comparison is specific to Pythia-6.9B and the edits tested here.

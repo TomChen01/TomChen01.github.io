@@ -13,18 +13,18 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime()
   ]}
 >
   <div class="max-w-4xl mx-auto space-y-8">
-    <h1 class="text-3xl sm:text-4xl font-bold text-gray-900"><span class="marked">Blog</span></h1>
+    <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">Blog</h1>
     {posts.length ? <ul class="divide-y divide-gray-200">{posts.map(post => (
       <li class="py-4"><a class="font-semibold hover:underline" href={`/blog/${post.id}/`}>{post.data.title}</a>
         <time class="block text-sm text-gray-600">{post.data.date.toISOString().slice(0, 10)}</time></li>
     ))}</ul> : <div class="border-t border-gray-200 pt-10 space-y-3">
-      <svg width="152" height="76" viewBox="0 0 152 76" aria-hidden="true" fill="none" stroke="#254972" stroke-width="2" stroke-linejoin="round">
+      <svg width="152" height="76" viewBox="0 0 152 76" aria-hidden="true" fill="none" stroke="#343944" stroke-width="2" stroke-linejoin="round">
         <path d="M2 58C35 8 65 72 37 68S54 24 95 42" stroke-dasharray="5 5" />
-        <path d="M84 30l62-24-21 53-17-14-7 9V39Z" fill="#ffedb8" />
+        <path d="M84 30l62-24-21 53-17-14-7 9V39Z" fill="#dae6ff" />
         <path d="M101 54V39l45-33-38 39Z" fill="#fff" />
       </svg>
       <p class="text-2xl tracking-tight font-semibold text-gray-900">No posts yet.</p>
-      <p class="text-base leading-relaxed text-gray-600">A space for ideas, things I’m learning, and occasional reflections. More to come.</p>
+      <p class="text-base leading-relaxed text-gray-600">I’ll post longer pieces here. For now, you can browse my <a href="/notes/">course notes</a> or <a href="/projects/">projects</a>.</p>
     </div>}
   </div>
 </BaseLayout>

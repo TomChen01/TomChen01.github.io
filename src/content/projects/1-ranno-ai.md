@@ -1,6 +1,7 @@
 ---
 title: "Ranno: Conversational Running Route Planner"
-description: "Built a San Francisco running planner that combines a tool-using AI agent with a shared local routing engine, verifies route constraints, explains measured trade-offs, and supports GPX export and foreground route following."
+shortTitle: "Ranno"
+description: "A bilingual running planner. I connected a conversational agent to a local routing engine that checks distance, stairs, and waterfront access."
 tags: ["AI Agents", "Graph Routing", "OpenStreetMap", "JavaScript"]
 date: "Oct 2025 – Nov 2026"
 publishDate: 2025-10-15

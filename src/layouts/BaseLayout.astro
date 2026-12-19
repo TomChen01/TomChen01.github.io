@@ -123,7 +123,7 @@ const personStructuredData = {
   ...(pageType === 'profile' ? {
     givenName: 'Hongyi',
     familyName: 'Chen',
-    description: 'Hongyi Chen (Tom Chen), a Data Science undergraduate at CUHK-Shenzhen and former UC Berkeley visiting student working in medical AI and machine learning.',
+    description: Astro.props.metaDescription ?? description,
   } : {}),
   url: new URL('/about/', siteUrl).toString(),
   image: personImageUrl,
@@ -161,6 +161,9 @@ const personStructuredData = {
     'https://linkedin.com/in/tomchen17',
   ],
   knowsAbout: [
+    'Post-training',
+    'Agentic AI',
+    'Sequential decision-making',
     'Medical Artificial Intelligence',
     'Machine Learning',
     'Large Language Models',
@@ -228,8 +231,7 @@ const structuredData = {
     <main id="main-content" tabindex="-1" class="flex flex-col flex-grow w-full max-w-[1112px] mx-auto px-6 py-10 sm:py-14">
       <slot />
     </main>
-    <slot name="landscape" />
-    <footer class="px-4 py-5 text-center text-sm text-gray-500">
+    <footer class="border-t border-gray-200 px-4 py-7 text-center text-sm text-gray-500">
       <p>&copy; {new Date().getFullYear()} Hongyi (Tom) Chen. All rights reserved.</p>
     </footer>
   </body>

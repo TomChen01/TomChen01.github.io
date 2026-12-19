@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 216" fill="none">
+  <defs>
+    <pattern id="blocks" width="84" height="56" patternUnits="userSpaceOnUse">
+      <rect width="84" height="56" fill="#24272b"/>
+      <path d="M0 0H84V56H0ZM0 14H84M0 28H84M0 42H84M42 0V56" stroke="#101215" stroke-width="3"/>
+      <path d="M21 0V28M63 28V56" stroke="#191c21"/>
+    </pattern>
+    <pattern id="streets" width="60" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+      <rect width="60" height="96" fill="#25282d"/>
+      <path d="M0 0H60V96H0ZM15 0V96M30 0V96M45 0V96M0 48H60" stroke="#101215" stroke-width="3"/>
+    </pattern>
+    <radialGradient id="v"><stop offset=".32" stop-opacity="0"/><stop offset="1" stop-opacity=".45"/></radialGradient>
+    <path id="route" d="M126 140V70H210V42H294V56H336V112H294V140H252V168H168V140Z"/>
+  </defs>
+  <rect width="480" height="216" fill="#0e1115"/>
+  <g transform="rotate(-15 240 108)" stroke-linejoin="round">
+    <path d="M-60-90H248L437 95V300H-60Z" fill="url(#blocks)"/>
+    <path d="M238-53L390-37L416 17L393 28L414 70L425 65L475 166L558 206V300H440L378 178Z" fill="url(#streets)"/>
+    <path d="M-30 117L126 42H225M-14 208L175 115M0 168H370M210-60V295M336 0V236M284 0L434 183L540 202" stroke="#101215" stroke-width="7"/>
+    <path d="M-30 117L126 42H225M-14 208L175 115M0 168H370M210-60V295M336 0V236M284 0L434 183L540 202" stroke="#474b51" stroke-width="1.1"/>
+    <path d="M390-37L416 17L393 28L414 70L425 65L475 166L558 206M417 8l27-13m-41 33 42-21m-36 30 25-12m-20 21 38-18m-32 27 33-16m-21 34 27-13m-22 24 49-24" stroke="#474b51" stroke-width="3"/>
+    <rect x="172" y="75" width="76" height="31" rx="3" fill="#343b3c"/>
+    <path d="M213 75v31M173 88h75" stroke="#222629" stroke-width="3"/>
+    <use href="#route" stroke="#ff8747" stroke-width="10" opacity=".13"/>
+    <use href="#route" stroke="#ff8747" stroke-width="4"/>
+    <circle cx="126" cy="140" r="13" fill="#ff8747" opacity=".23"/>
+    <circle cx="126" cy="140" r="6" fill="#ff8747" stroke="#fff" stroke-width="3"/>
+    <circle cx="336" cy="56" r="5" fill="#17191f" stroke="#ff9957" stroke-width="3"/>
+  </g>
+  <rect width="480" height="216" fill="url(#v)"/>
+</svg>

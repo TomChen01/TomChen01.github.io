@@ -41,10 +41,6 @@ for (const [name, digest] of Object.entries(notes)) {
 }
 
 mkdirSync('public/optimized', { recursive: true });
-for (const width of [32, 64, 96]) {
-  await sharp('public/dybala-avatar.jpg').resize(width).webp({ quality: 76 })
-    .toFile(`public/optimized/avatar-${width}.webp`);
-}
 for (const width of [144, 288, 432]) {
   await sharp('public/me1.jpg').resize(width, width).webp({ quality: 64 })
     .toFile(`public/optimized/portrait-${width}.webp`);
