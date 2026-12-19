@@ -14,6 +14,7 @@ export const GET: APIRoute = async () => {
   const paths = [
     { path: '/' },
     { path: '/about/' },
+    { path: '/about/privacy-preserving-imaging/' },
     { path: '/projects/' },
     { path: '/blog/' },
     ...(await getCollection('blog')).map(post => ({ path: `/blog/${post.id}/` })),
